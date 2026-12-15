@@ -36,7 +36,7 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | **Fixing after a check** | Reds first, one item at a time, failing test first, on a separate branch, then a targeted re-check |
 | **A feature, a bug, or maintenance** | The matching prompt, with agent/MCP tests when the change touches them |
 | **QA before a release or handover** | `/dragon:qa`: manual checklist per screen, device and browser matrix, regression suite, client UAT with sign-off, bug lifecycle |
-| **Before deploying a change** | `/dragon:review`: four parallel reviewers (code, QA, security, UI) on the diff, with a clear go/no-go |
+| **Before deploying a change** | `/dragon:review`: parallel reviewers on the diff (code, QA, security, UI, and performance/data/operations when touched), with a clear go/no-go and deploy steps |
 
 ## What's inside
 
