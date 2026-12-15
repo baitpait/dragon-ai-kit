@@ -236,3 +236,6 @@ description: Full pre-launch production readiness audit for any web system, usin
 - The Twelve-Factor App (12factor.net).
 - Core Web Vitals (web.dev)، WCAG 2.2، MDN HTTP Observatory.
 - GitLab Postmortem 2017، AI Incident Database.
+
+## ملف لكل مشكلة (إجباري)
+**ملف لكل مشكلة:** لحظة ما تلاقي مشكلة 🔴 أو 🟠، اكتب ملفها `~/dragon-reports/<اسم-المشروع>/findings/F-xxx.md` حسب القالب `new-project/templates/FINDING-template.md` (16 قسم: المكان، وكيف انكشفت، ومسار الكود، وخطوات إعادتها، والأثر، والسبب الجذري، وأماكن مشابهة، والحل المؤقت، وخطة العلاج، وشرط القبول، ومنع التكرار، والسجل). **لا تستنى آخر الفحص.** المشاكل 🟡 بيكفيها سطر بالفهرس.

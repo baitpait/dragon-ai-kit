@@ -58,6 +58,7 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | 12 | **The agent grades its own work** | "Done ✅" with no proof | A separate reviewer with a clean context, then a human; "prove, don't claim" |
 | 13 | **Checks that miss half the picture** | A check that only looks at one area | 16-area coverage table; an empty area means the check is not done |
 | 13b | **A live leak found at the end of a long check** | Customer data exposed for hours while the check keeps running | Emergency mode: on a live site, an unauthenticated leak stops the check, alerts the owner, proposes a quick mitigation and a log check for exploitation |
+| 13c | **Findings nobody can act on** | "There is an IDOR somewhere in orders" | A 16-section dossier per finding, written at discovery and updated by every fix and retest |
 | 14 | **Noisy reports** | 300 "red scenarios", 30 real bugs | Confirmed bugs counted separately, evidence levels ✔️ 📖 ❔, one findings log |
 | 15 | **AI features that leak or cost too much** | Prompt injection, one customer suspends a shared API key, surprise bills | [`ai-kits/`](ai-kits): MCP and agent security, Gemini in production |
 | 16 | **Arabic interfaces that break** | Mixed text in the wrong order; inputs reject ٠١٢٣ | `arabic-rtl-ui` skill and QA checks |
@@ -131,7 +132,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 - **Small slices, tests first.** Every slice has a failing test before the code.
 - **The writer never reviews itself.** A separate agent with a clean context reviews, then a human.
 - **Prove, don't claim.** Show test and command output.
-- **One findings log.** Stable IDs and evidence levels (✔️ run / 📖 read / ❔ depends on server values).
+- **One findings log, one file per finding.** Stable IDs and evidence levels (✔️ run / 📖 read / ❔ depends on server values). Every serious finding gets its own dossier the moment it is found: where, how it was found, the code path, steps to reproduce, impact, root cause, similar places, quick mitigation, remediation plan, acceptance test and history ([template](new-project/templates/FINDING-template.md)), so any agent or developer can pick it up.
 - **Databases are locked, not trusted.** See [Database safety](#database-safety).
 - **Full coverage.** Every full check fills a 16-area coverage table; an empty area means the check is not done.
 - **Safe by default.** Checks are read-only, attack tests run only on local or staging, secrets are never printed, nothing is pushed without a request, and reports live outside the project and outside this repo.
@@ -202,6 +203,10 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ### 13. فحص بيشوف نص الصورة
 **المشكلة:** الفحص بيركّز على مجال واحد وبينسى الباقي.
 **الحل:** جدول تغطية لـ 16 مجال بأول كل تقرير. **أي مجال فاضي = الفحص مش كامل.**
+
+### 13b. مشكلة مكتوبة بس ما حدا بيقدر يصلّحها
+**المشكلة:** «في ثغرة بالطلبات» بدون مكان ولا طريقة إعادة، فالمبرمج بيضيّع ساعات بالتدوير.
+**الحل:** **ملف لكل مشكلة** بينكتب لحظة ما تنكشف: وين بالضبط، وكيف انكشفت، ومسار الكود، وخطوات إعادتها، والأثر، والسبب الجذري، وأماكن مشابهة، والحل المؤقت، وخطة العلاج، وشرط القبول، والسجل. أي وكيل أو مبرمج بيمسكها وبيكمّل.
 
 ### 14. تقارير بتخوّف أكثر ما بتفيد
 **المشكلة:** «300 سيناريو أحمر»، والأخطاء الحقيقية 30.
