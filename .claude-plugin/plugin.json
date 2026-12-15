@@ -1,0 +1,11 @@
+{
+  "name": "dragon",
+  "displayName": "Dragon by Bait Pait",
+  "version": "1.0.0",
+  "description": "From idea to production with AI coding agents: a guided start that routes new and existing projects, project lifecycle, production-readiness and scenario checks, AI agent and MCP security, language-based threat checks, Arabic RTL UI, safety and tests guards.",
+  "author": { "name": "Bait Pait - بيت البرمجيات وتكنولوجيا المعلومات", "email": "info@baitpait.com" },
+  "homepage": "https://github.com/baitpait/dragon-ai-kit",
+  "repository": "https://github.com/baitpait/dragon-ai-kit",
+  "license": "MIT",
+  "keywords": ["claude-code", "ai-agents", "mcp", "security", "production-ready", "arabic", "rtl", "laravel", "spec-driven-development"]
+}

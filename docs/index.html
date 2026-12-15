@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon by Bait Pait: from idea to production with AI coding agents</title>
+<meta name="description" content="Dragon is an open-source Claude Code plugin and playbook: guided start for new and existing projects, production-readiness checks, AI agent and MCP security, Gemini API, Arabic RTL. By Bait Pait, Hebron, Palestine.">
+<meta name="keywords" content="Claude Code plugin, AI coding agents, MCP security, AI agent security, production readiness, spec-driven development, Laravel, Arabic RTL, Gemini API, بيت البرمجيات, Bait Pait">
+<link rel="canonical" href="https://baitpait.github.io/dragon-ai-kit/">
+<link rel="icon" href="dragon-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dragon by Bait Pait">
+<meta property="og:description" content="From idea to production with AI coding agents. Claude Code plugin, skills, AI and MCP security, Arabic RTL.">
+<meta property="og:image" content="https://baitpait.github.io/dragon-ai-kit/social-preview.png">
+<meta property="og:url" content="https://baitpait.github.io/dragon-ai-kit/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://baitpait.github.io/dragon-ai-kit/#org",
+      "name": "Bait Pait",
+      "alternateName": "بيت البرمجيات وتكنولوجيا المعلومات",
+      "email": "info@baitpait.com",
+      "telephone": "+970599814758",
+      "logo": "https://baitpait.github.io/dragon-ai-kit/baitpait-logo.jpg",
+      "address": { "@type": "PostalAddress", "addressLocality": "Dura", "addressRegion": "Hebron", "addressCountry": "PS" },
+      "founder": { "@type": "Person", "name": "Mustafa Albstanje", "alternateName": "مصطفى البستنجي" },
+      "sameAs": ["https://github.com/baitpait"]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Dragon",
+      "description": "Open-source Claude Code plugin and playbook for building software with AI coding agents, from idea to production: guided start, project lifecycle, production checks, AI agent and MCP security, Gemini API, Arabic RTL.",
+      "codeRepository": "https://github.com/baitpait/dragon-ai-kit",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": ["Markdown", "Shell"],
+      "inLanguage": ["ar", "en"],
+      "author": { "@id": "https://baitpait.github.io/dragon-ai-kit/#org" },
+      "keywords": "Claude Code, AI agents, MCP, security, production readiness, Arabic RTL"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --p:#4b0082; --p2:#5b1a8a; --p3:#7b3fb0; --bg:#faf7fd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Cairo", sans-serif; color:#1d1530; background:var(--bg); line-height:1.6; }
+  header { background:#fff; border-bottom:6px solid var(--p2); padding:48px 20px; text-align:center; }
+  header img { width:200px; }
+  h1 { color:var(--p); font-size:2.6rem; margin:.3em 0 .1em; }
+  .tag { color:var(--p2); font-size:1.2rem; }
+  main { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  section { background:#fff; border-radius:14px; padding:22px 26px; margin:18px 0; box-shadow:0 1px 3px rgba(75,0,130,.08); }
+  h2 { color:var(--p2); margin-top:0; }
+  code, pre { background:#f1e9f8; border-radius:6px; }
+  pre { padding:12px 14px; overflow-x:auto; }
+  code { padding:1px 5px; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border-bottom:1px solid #eee4f5; padding:8px; text-align:start; vertical-align:top; }
+  .btn { display:inline-block; background:var(--p2); color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; margin:6px; }
+  .btn.alt { background:#fff; color:var(--p2); border:2px solid var(--p2); }
+  [dir=rtl] { text-align:right; }
+  footer { text-align:center; color:#5d4d70; padding:30px 20px; }
+  footer img { width:90px; display:block; margin:0 auto 8px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="dragon-logo.png" alt="Dragon by Bait Pait logo">
+  <h1>Dragon</h1>
+  <div class="tag">From idea to production with AI coding agents</div>
+  <p><a class="btn" href="https://github.com/baitpait/dragon-ai-kit">View on GitHub</a><a class="btn alt" href="https://github.com/baitpait/dragon-ai-kit/blob/main/RUN.md">Read RUN.md</a></p>
+</header>
+<main>
+  <section>
+    <h2>What is Dragon?</h2>
+    <p>Dragon is an open-source Claude Code plugin and playbook. It asks what you are building, detects your stack and whether your project has AI generation, AI agents, MCP servers, payments, multi-tenancy or mobile apps, then walks your agent through the right steps with clear gates: new projects from scratch, checks of existing projects, fixes after a check, features, bugs and maintenance.</p>
+  </section>
+  <section dir="rtl" lang="ar">
+    <h2>شو هو Dragon؟</h2>
+    <p>إضافة مفتوحة المصدر لـ Claude Code ودليل عمل كامل من بيت البرمجيات. بيسأل المبرمج شو بده يعمل، وبيكتشف لغة المشروع وإذا فيه ذكاء اصطناعي أو وكيل أو MCP أو مصاري، وبيمشّي الوكيل على المسار الصح خطوة خطوة، من الفكرة للإنتاج.</p>
+  </section>
+  <section>
+    <h2>Quick start</h2>
+<pre><code>/plugin marketplace add baitpait/dragon-ai-kit
+/plugin install dragon@baitpait
+/dragon:start</code></pre>
+    <p>Or tell any agent: <code>Clone https://github.com/baitpait/dragon-ai-kit and follow RUN.md on this project.</code></p>
+  </section>
+  <section>
+    <h2>What's inside</h2>
+    <table>
+      <tr><td><b>Project lifecycle</b></td><td>Idea, spec, weighted language and database choice, architecture and threat model, secure foundation on staging, small feature slices, hardening, quiet launch.</td></tr>
+      <tr><td><b>Checks</b></td><td>Production readiness, scenarios with money invariants, threats per language (Laravel, Next.js, Python, Flutter, .NET, Go and more), one findings log with evidence levels.</td></tr>
+      <tr><td><b>AI &amp; MCP security</b></td><td>Threat model, 56 requirements and 44 attack tests for MCP servers and in-app AI agents, evals, gateways and firewalls, Gemini API in production.</td></tr>
+      <tr><td><b>Guards</b></td><td>Blocks destructive commands and secret reads; runs tests after every change.</td></tr>
+      <tr><td><b>Arabic RTL</b></td><td>Right-to-left interfaces, mixed text, Arabic-Indic digits in every numeric input.</td></tr>
+      <tr><td><b>Always current</b></td><td>An update agent checks official sources weekly and opens a pull request for review.</td></tr>
+    </table>
+  </section>
+</main>
+<footer>
+  <img src="baitpait-logo.jpg" alt="Bait Pait logo">
+  <b>Bait Pait — بيت البرمجيات وتكنولوجيا المعلومات</b><br>
+  Managed by Eng. Mustafa Albstanje · Dura, Hebron, Palestine<br>
+  <a href="mailto:info@baitpait.com">info@baitpait.com</a> · <a href="https://wa.me/970599814758">+970 599 814 758</a><br>
+  MIT License © 2026
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "baitpait",
+  "description": "Bait Pait plugins for Claude Code",
+  "owner": { "name": "Bait Pait - بيت البرمجيات", "email": "info@baitpait.com" },
+  "plugins": [
+    {
+      "name": "dragon",
+      "source": "./",
+      "description": "From idea to production with AI coding agents: guided start, project lifecycle, production checks, AI/MCP security, Arabic RTL, safety guards."
+    }
+  ]
+}
