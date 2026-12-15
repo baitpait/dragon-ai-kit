@@ -145,3 +145,7 @@ Websites and online stores, mobile apps, POS and accounting systems, hosting, Wh
 ## License
 
 [MIT](LICENSE) © 2026 Bait Pait — بيت البرمجيات وتكنولوجيا المعلومات
+
+---
+
+<h1 align="center" dir="rtl">اللهم انفعني بما علمتني، وعلمني ما ينفعني، وزدني علمًا</h1>
