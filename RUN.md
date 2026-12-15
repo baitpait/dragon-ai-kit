@@ -178,6 +178,7 @@
 | الحالة | الملف |
 | --- | --- |
 | ميزة جديدة | `prompts/5-feature-scenarios.md` بعدين `new-project/prompts/N4-feature.md` |
+| **قبل نشر أي تعديل** | `prompts/13-change-review.md` (أمر `/dragon:review`) |
 | خطأ من زبون | `prompts/6-bug-to-test.md` |
 | صيانة شهرية | `prompts/9-monthly-maintenance.md` |
 | مراجعة واجهات عربية | `prompts/8-arabic-ui-review.md` |
