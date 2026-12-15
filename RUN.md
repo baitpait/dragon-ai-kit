@@ -85,6 +85,7 @@
 | 3 | الأساس الآمن على staging، بدون ميزات | `prompts/N3-foundation.md` | `production-ready` ✅ أو 🟡 بس |
 | 4 | الميزات، شريحة شريحة | `prompts/N4-feature.md` | `templates/DEFINITION-OF-DONE.md` |
 | 5 | التقوية | `prompts/N5-release.md` | ما في 🔴 بـ findings.md |
+| 5b | QA: فحص يدوي، وأجهزة، ورجوع، وتجربة الزبون | مهارة `qa` | قرار QA ✅ |
 | 6 | الإطلاق الهادي | `prompts/N5-release.md` | فحص بعد أسبوع |
 | 7 | التشغيل | `prompts/9-monthly-maintenance.md` + تحديث أمني | مستمر |
 
@@ -178,6 +179,7 @@
 | الحالة | الملف |
 | --- | --- |
 | ميزة جديدة | `prompts/5-feature-scenarios.md` بعدين `new-project/prompts/N4-feature.md` |
+| **QA قبل إصدار أو تسليم** | مهارة `qa` (أمر `/dragon:qa`): فحص يدوي، وأجهزة، ورجوع، و UAT |
 | **قبل نشر أي تعديل** | `prompts/13-change-review.md` (أمر `/dragon:review`) |
 | خطأ من زبون | `prompts/6-bug-to-test.md` |
 | صيانة شهرية | `prompts/9-monthly-maintenance.md` |

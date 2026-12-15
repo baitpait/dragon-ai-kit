@@ -35,6 +35,7 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | **A check of an existing project** | Production readiness + language-specific threats + scenarios, plus AI/Gemini and agent/MCP checks when detected, merged into one findings log |
 | **Fixing after a check** | Reds first, one item at a time, failing test first, on a separate branch, then a targeted re-check |
 | **A feature, a bug, or maintenance** | The matching prompt, with agent/MCP tests when the change touches them |
+| **QA before a release or handover** | `/dragon:qa`: manual checklist per screen, device and browser matrix, regression suite, client UAT with sign-off, bug lifecycle |
 | **Before deploying a change** | `/dragon:review`: four parallel reviewers (code, QA, security, UI) on the diff, with a clear go/no-go |
 
 ## What's inside
@@ -42,8 +43,8 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | Folder | Contents |
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
-| [`skills/`](skills) | 11 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | Plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, and more |
+| [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
+| [`commands/`](commands) | Plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, and more |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |

@@ -94,6 +94,8 @@ description: نقطة البداية لأي شغل بـ Dragon. بتسأل ال�
 ### د. ميزة، أو خطأ، أو صيانة
 - ميزة جديدة ← `5-feature-scenarios` بعدين `new-project/prompts/N4-feature.md`.
 - خطأ من زبون ← `6-bug-to-test`.
+- قبل إصدار أو تسليم ← مهارة `qa` (فحص يدوي، وأجهزة، ورجوع، و UAT).
+- قبل نشر أي تعديل ← `prompts/13-change-review.md`.
 - صيانة شهرية ← `9-monthly-maintenance`.
 - إذا الميزة بتلمس الوكيل أو MCP أو الذكاء الاصطناعي: ضيف اختبارات B أو A ذات العلاقة من `04-attack-tests.md`.
 

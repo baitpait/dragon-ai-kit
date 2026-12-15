@@ -7,7 +7,7 @@
 | المجلد | شو فيه |
 | --- | --- |
 | `RUN.md` | **الملف الواحد للوكيل:** آلية العمل كاملة |
-| `skills/` | المهارات (dragon-start، project-lifecycle، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory) |
+| `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory) |
 | `prompts/` | البرومتات العامة 00–13 |
 | `commands/` | أوامر الـ Plugin (`/dragon:...`) |
 | `new-project/` | بناء مشروع جديد من الصفر (المراحل، والقوالب، واختيار اللغة وقاعدة البيانات) |
