@@ -1,0 +1,76 @@
+# Dragon CI: فحوصات تلقائية مع كل طلب تعديل (Pull Request)
+# انسخه لـ .github/workflows/dragon-ci.yml بالمشروع، وعدّل أوامر الاختبار حسب المشروع.
+# ما بيحتاج أي سر إلا إذا فعّلت مراجعة Claude (آخر خطوة).
+
+name: Dragon CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 1) الأسرار: ما في مفتاح أو كلمة سر بالكود أو بتاريخه
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2) PHP / Laravel (بيشتغل بس إذا في composer.json)
+      - name: Setup PHP
+        if: hashFiles('composer.json') != ''
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Composer install + audit
+        if: hashFiles('composer.json') != ''
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          composer audit || echo "::warning::composer audit found issues"
+      - name: Laravel tests (SQLite in memory, never a real database)
+        if: hashFiles('artisan') != ''
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: |
+          cp -n .env.example .env || true
+          php artisan key:generate --force
+          php artisan config:clear
+          php artisan test
+
+      # 3) Node (بيشتغل بس إذا في package.json)
+      - name: Setup Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: npm ci + audit + test
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm audit --audit-level=high || echo "::warning::npm audit found issues"
+          npm test --if-present
+
+      # 4) اختياري: مراجعة Claude على طلب التعديل حسب /dragon:review
+      #    فعّلها بعد ما تضيف السر ANTHROPIC_API_KEY بإعدادات الريبو.
+      # - name: Claude review
+      #   if: github.event_name == 'pull_request'
+      #   uses: anthropics/claude-code-action@v1
+      #   with:
+      #     anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+      #     prompt: |
+      #       راجع طلب التعديل هاد حسب prompts/13-change-review.md من https://github.com/baitpait/dragon-ai-kit
+      #       قراءة بس. اكتب النتيجة كتعليق بالعربي البسيط: القرار، و 🔴 و 🟠.

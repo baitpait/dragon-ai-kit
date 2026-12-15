@@ -65,6 +65,12 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | 17 | **Nobody tests like a user** | Works on Chrome, broken on iPhone Safari | `/dragon:qa`: manual checklist, device matrix, regression suite, client UAT |
 | 18 | **Security knowledge goes stale** | New framework CVEs every month | An update agent that opens a reviewed pull request every week |
 
+## The full loop
+
+<p align="center"><img src="assets/dragon-loop.png" alt="Dragon full loop: idea, build, review, QA, release, after deploy, maintenance, upgrades, incidents, lessons back to Dragon" width="680"></p>
+
+From the idea to production and back: every release is reviewed, checked after deploy, maintained, upgraded before support ends, handled calmly when something breaks, and every lesson flows back into Dragon so the next project starts smarter. A portfolio view sits on top and automation (CI and scheduled tasks) keeps it moving.
+
 ### Which command, when?
 
 | When | Command |
@@ -75,6 +81,13 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
 | Hand the check to a developer | `/dragon:dev-handover` |
+| Preparing a release | `/dragon:release` |
+| Right after deploying | `/dragon:smoke` |
+| Something broke | `/dragon:incident` |
+| Every month | `/dragon:upgrade` (support end dates) |
+| Every week | `/dragon:portfolio` |
+| After a check or an incident | `/dragon:lesson` |
+| Once per project | `/dragon:ci` |
 | After a check | `/dragon:fix-red` |
 | After fixing | `/dragon:retest` |
 
@@ -94,13 +107,13 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
 | [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | 21 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
+| [`commands/`](commands) | 29 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
 | [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders) and a tests guard |
-| [`prompts/`](prompts) | Copy-paste prompts 00–16 for every step (including change review, database lockdown, retest and developer handover), if you don't use the plugin |
+| [`prompts/`](prompts) | Copy-paste prompts 00–24 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
 
 ## Quick start
 
@@ -249,6 +262,12 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 
 بيسألك سؤالين: **شو نوع الشغل؟** (مشروع جديد، فحص مشروع موجود، تصليح بعد فحص، ميزة أو خطأ أو صيانة)، و**شو بالمشروع؟** (ذكاء اصطناعي، وكيل، MCP، مصاري، عدة زباين، موبايل). وكثير منها بيكتشفه لحاله. وعلى أساس الجواب بيعطيك مسار واضح، وبيستنى موافقتك قبل كل خطوة مهمة.
 
+## الدائرة كاملة
+
+<p align="center"><img src="assets/dragon-loop.png" alt="دائرة Dragon" width="680"></p>
+
+من الفكرة للإنتاج وبالعكس: كل إصدار بيتراجع، وبيتفحص بعد النشر، وبيتصان، وبيترقّى قبل ما ينتهي دعمه. ولما يصير عطل، في خطوات هادية وواضحة. وكل درس بيرجع لـ Dragon، فالمشروع الجاي بيبدأ أذكى.
+
 ## أي أمر ومتى؟
 
 | متى | الأمر |
@@ -259,6 +278,13 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (16 مجال) |
 | مشروع جديد | `/dragon:new-project` |
 | تسليم الفحص للمبرمج | `/dragon:dev-handover` |
+| تجهيز إصدار | `/dragon:release` |
+| فورًا بعد النشر | `/dragon:smoke` |
+| لما يصير عطل | `/dragon:incident` |
+| كل شهر | `/dragon:upgrade` (انتهاء الدعم) |
+| كل أسبوع | `/dragon:portfolio` (لوحة المشاريع) |
+| بعد فحص أو حادثة | `/dragon:lesson` (الدرس بيرجع لـ Dragon) |
+| مرة لكل مشروع | `/dragon:ci` (فحوصات تلقائية) |
 | بعد الفحص | `/dragon:fix-red` |
 | بعد التصليح | `/dragon:retest` |
 

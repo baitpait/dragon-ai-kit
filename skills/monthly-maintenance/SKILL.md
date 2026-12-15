@@ -67,3 +67,10 @@ description: Monthly read-only health check for a delivered client project - vul
 - موعد الفحص الجاي.
 
 بالشات: ملخص بسطرين، وكم 🔴، ومكان التقرير.
+
+## مع كل صيانة شهرية (Dragon)
+- **فحص الترقيات وانتهاء الدعم:** `prompts/20-upgrade.md`.
+- **إعادة فحص** البنود المصلّحة من آخر مرة: `prompts/15-retest.md`.
+- **تذكير للإنسان:** تجربة استرجاع نسخة احتياطية.
+- **حدّث لوحة المشاريع:** `prompts/21-portfolio.md`.
+- **أي درس جديد:** `prompts/22-lesson-to-dragon.md`.

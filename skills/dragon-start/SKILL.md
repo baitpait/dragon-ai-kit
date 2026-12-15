@@ -103,6 +103,7 @@ description: نقطة البداية لأي شغل بـ Dragon. بتسأل ال�
 - قبل نشر أي تعديل ← `prompts/13-change-review.md`.
 - بعد التصليح ← `prompts/15-retest.md`. وتسليم الفحص لمبرمج ← `prompts/16-dev-handover.md`.
 - **إذا المشروع شغّال للناس:** وضع الطوارئ (RUN.md 1c).
+- إصدار ← `prompts/17-release.md`. بعد النشر ← `prompts/18-smoke.md`. عطل أو حادثة ← `prompts/19-incident.md`. ترقيات ← `prompts/20-upgrade.md`. (RUN.md القسم 7b.)
 - صيانة شهرية ← `9-monthly-maintenance`.
 - إذا الميزة بتلمس الوكيل أو MCP أو الذكاء الاصطناعي: ضيف اختبارات B أو A ذات العلاقة من `04-attack-tests.md`.
 
