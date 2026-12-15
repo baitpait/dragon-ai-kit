@@ -74,7 +74,8 @@ description: نقطة البداية لأي شغل بـ Dragon. بتسأل ال�
 ### ب. فحص مشروع موجود
 1. إذا ما في `CLAUDE.md` أو ذاكرة مشروع: برومت `4-claude-md`، بعدين `11-project-memory`.
 2. **الفحص العام دايمًا:** `2-full-check` (production-ready) + `security-intel/P-threats-check.md` (حسب اللغة، مع تحديث الأخبار).
-3. السيناريوهات: `5-feature-scenarios` / `scenario-testing` على أهم الميزات، وإجباري إذا فيه مصاري.
+3. السيناريوهات: `scenario-testing` بوضع النظام الكامل، على **كل** الأقسام.
+   **مهم:** الفحص لازم يغطي المجالات الـ 16 بـ «خريطة التغطية» (بملف RUN.md وبمهارة production-ready)، مش مجال واحد. المصاري مجال من 16.
 4. حسب السؤال 2:
    - ذكاء اصطناعي توليد ← `ai-kits/gemini/P-gemini-check.md` (إذا مزوّد غير Gemini: نفس البنود، وبدّل أسماء الخدمة).
    - وكيل و/أو MCP ← `ai-kits/mcp-and-agent/prompts/P1-check.md`.
