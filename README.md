@@ -57,6 +57,7 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | 11 | **Huge changes nobody can review** | One prompt, 3,000 changed lines | Small slices, Definition of Done, `/dragon:review` with five reviewers |
 | 12 | **The agent grades its own work** | "Done ✅" with no proof | A separate reviewer with a clean context, then a human; "prove, don't claim" |
 | 13 | **Checks that miss half the picture** | A check that only looks at one area | 16-area coverage table; an empty area means the check is not done |
+| 13b | **A live leak found at the end of a long check** | Customer data exposed for hours while the check keeps running | Emergency mode: on a live site, an unauthenticated leak stops the check, alerts the owner, proposes a quick mitigation and a log check for exploitation |
 | 14 | **Noisy reports** | 300 "red scenarios", 30 real bugs | Confirmed bugs counted separately, evidence levels ✔️ 📖 ❔, one findings log |
 | 15 | **AI features that leak or cost too much** | Prompt injection, one customer suspends a shared API key, surprise bills | [`ai-kits/`](ai-kits): MCP and agent security, Gemini in production |
 | 16 | **Arabic interfaces that break** | Mixed text in the wrong order; inputs reject ٠١٢٣ | `arabic-rtl-ui` skill and QA checks |
@@ -72,7 +73,9 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | Before a release or a client handover | `/dragon:qa` |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
+| Hand the check to a developer | `/dragon:dev-handover` |
 | After a check | `/dragon:fix-red` |
+| After fixing | `/dragon:retest` |
 
 ## Database safety
 
@@ -90,13 +93,13 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
 | [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | 19 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
+| [`commands/`](commands) | 21 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
 | [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders) and a tests guard |
-| [`prompts/`](prompts) | Copy-paste prompts 00–14 for every step (including change review and database lockdown), if you don't use the plugin |
+| [`prompts/`](prompts) | Copy-paste prompts 00–16 for every step (including change review, database lockdown, retest and developer handover), if you don't use the plugin |
 
 ## Quick start
 
@@ -250,7 +253,9 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | قبل إصدار أو تسليم لزبون | `/dragon:qa` |
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (16 مجال) |
 | مشروع جديد | `/dragon:new-project` |
+| تسليم الفحص للمبرمج | `/dragon:dev-handover` |
 | بعد الفحص | `/dragon:fix-red` |
+| بعد التصليح | `/dragon:retest` |
 
 ## حماية قواعد البيانات
 
