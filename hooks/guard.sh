@@ -1,5 +1,5 @@
 #!/bin/bash
-# حارس بيت البرمجيات: يمنع Claude Code من تنفيذ أوامر خطيرة.
+# حارس Dragon (بيت البرمجيات): يمنع Claude Code من تنفيذ أوامر خطيرة.
 # يعمل كـ PreToolUse hook. يقرأ طلب الأداة (JSON) من stdin.
 # exit 0 = مسموح، exit 2 = ممنوع (والرسالة ترجع لـ Claude ليعرف السبب).
 
@@ -15,6 +15,18 @@ echo "$input" | grep -qiE 'rm[[:space:]]+(-[a-z]*r[a-z]*f|-[a-z]*f[a-z]*r)[a-z]*
 echo "$input" | grep -qiE 'drop[[:space:]]+(table|database|schema)' && block "حذف جدول أو قاعدة بيانات (DROP)"
 echo "$input" | grep -qiE 'truncate[[:space:]]+(table[[:space:]]+)?[a-z_`"]' && block "تفريغ جدول (TRUNCATE)"
 echo "$input" | grep -qiE 'migrate:(fresh|reset|rollback)|db:(wipe|drop|reset)|prisma[[:space:]]+migrate[[:space:]]+reset|--force-reset' && block "إعادة تهيئة أو مسح قاعدة البيانات"
+
+# 1b) قاعدة البيانات: ممنوع إنشاء قاعدة، وممنوع المستخدم root أو المستخدمين الكبار
+#     (درس حقيقي: وكيل فحص أنشأ قاعدة على MySQL الأساسي بالغلط)
+#     قاعدة اسمها فيه test مسموحة. وللتجاوز المقصود من الإنسان: DRAGON_ALLOW_DB_ADMIN=1
+if [ "${DRAGON_ALLOW_DB_ADMIN:-0}" != "1" ]; then
+  echo "$input" | grep -qiE 'create[[:space:]]+(database|schema)[[:space:]]+(if[[:space:]]+not[[:space:]]+exists[[:space:]]+)?[`"]?[a-z0-9_]*' \
+    && ! echo "$input" | grep -qiE 'create[[:space:]]+(database|schema)[[:space:]]+(if[[:space:]]+not[[:space:]]+exists[[:space:]]+)?[`"]?[a-z0-9_]*test' \
+    && block "إنشاء قاعدة بيانات (مسموح بس لقاعدة اسمها فيه test)"
+  echo "$input" | grep -qiE '(mysql|mysqldump|mariadb|mysqladmin)[^|;&"]*([[:space:]]-u[[:space:]]*root|--user[= ]root)' && block "استعمال MySQL بالمستخدم root"
+  echo "$input" | grep -qiE '(psql|pg_dump|pg_restore|createdb|dropdb)[^|;&"]*([[:space:]]-U[[:space:]]*postgres|--username[= ]postgres)' && block "استعمال PostgreSQL بالمستخدم postgres"
+  echo "$input" | grep -qiE '(^|[[:space:]"])(createdb|mysqladmin[^|;&"]*[[:space:]]create)[[:space:]]' && block "إنشاء قاعدة بيانات"
+fi
 
 # 2) Git الخطير
 echo "$input" | grep -qiE 'git[[:space:]]+push[^"]*([[:space:]]--force|[[:space:]]-f([[:space:]]|"|$))' && block "git push بالقوة"
