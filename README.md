@@ -32,11 +32,32 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | You are doing | Dragon's path |
 | --- | --- |
 | **A new project from scratch** | Idea → spec → stack choice (weighted table) → architecture & threat model → secure foundation on staging → features in small slices → hardening → quiet launch |
-| **A check of an existing project** | Production readiness + language-specific threats + scenarios, plus AI/Gemini and agent/MCP checks when detected, merged into one findings log |
+| **A check of an existing project** | A full check across **16 areas** (code, security, auth, permissions, tenant isolation, database, secrets, dependencies, money, queues and integrations, AI/MCP, performance, UI and Arabic, tests, operations, mobile) with a coverage table, plus AI/Gemini and agent/MCP checks when detected, merged into one findings log |
 | **Fixing after a check** | Reds first, one item at a time, failing test first, on a separate branch, then a targeted re-check |
 | **A feature, a bug, or maintenance** | The matching prompt, with agent/MCP tests when the change touches them |
 | **QA before a release or handover** | `/dragon:qa`: manual checklist per screen, device and browser matrix, regression suite, client UAT with sign-off, bug lifecycle |
 | **Before deploying a change** | `/dragon:review`: parallel reviewers on the diff (code, QA, security, UI, and performance/data/operations when touched), with a clear go/no-go and deploy steps |
+
+### Which command, when?
+
+| When | Command |
+| --- | --- |
+| Starting anything | `/dragon:start` |
+| Before deploying any change | `/dragon:review` |
+| Before a release or a client handover | `/dragon:qa` |
+| Before launch, or once a month | `/dragon:full-check` |
+| A new project | `/dragon:new-project` |
+| After a check | `/dragon:fix-red` |
+
+## Database safety
+
+AI agents have wiped real databases, including at well-known companies, and we had close calls of our own while building Dragon. So Dragon does not trust instructions alone:
+
+- **Locked at the database:** agents use a test-only user that can touch only `*_test` databases ([`prompts/14-db-lockdown.md`](prompts/14-db-lockdown.md), run by a human).
+- **Isolated tests:** in-memory SQLite or a throwaway container, never the main local server.
+- **Preflight on every run:** the agent prints the real connection and the list of visible databases, and stops if any real database appears.
+- **Guard blocks:** dropping or creating databases, `root`/`postgres` users, direct socket connections, connection options hidden in shell variables, and Laravel tests with cached config.
+- **Code-level test guards** for Laravel, Django and Node.js, and an incident playbook: [`security-intel/database-safety.md`](security-intel/database-safety.md).
 
 ## What's inside
 
@@ -44,13 +65,13 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
 | [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | Plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, and more |
+| [`commands/`](commands) | 19 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
-| [`hooks/`](hooks) | Safety guard (blocks destructive commands and secret reads) and a tests guard |
-| [`prompts/`](prompts) | Copy-paste prompts for every step, if you don't use the plugin |
+| [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders) and a tests guard |
+| [`prompts/`](prompts) | Copy-paste prompts 00–14 for every step (including change review and database lockdown), if you don't use the plugin |
 
 ## Quick start
 
@@ -83,7 +104,8 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 - **The writer never reviews itself.** A separate agent with a clean context reviews, then a human.
 - **Prove, don't claim.** Show test and command output.
 - **One findings log.** Stable IDs and evidence levels (✔️ run / 📖 read / ❔ depends on server values).
-- **Databases are locked, not trusted.** Agents get a test-only database user, tests run in memory or in a throwaway container, and every run starts with a preflight that stops if a real database is visible.
+- **Databases are locked, not trusted.** See [Database safety](#database-safety).
+- **Full coverage.** Every full check fills a 16-area coverage table; an empty area means the check is not done.
 - **Safe by default.** Checks are read-only, attack tests run only on local or staging, secrets are never printed, nothing is pushed without a request, and reports live outside the project and outside this repo.
 
 ---
@@ -110,6 +132,23 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ## شو بيعمل Dragon؟
 
 بيسألك سؤالين: **شو نوع الشغل؟** (مشروع جديد، فحص مشروع موجود، تصليح بعد فحص، ميزة أو خطأ أو صيانة)، و**شو بالمشروع؟** (ذكاء اصطناعي، وكيل، MCP، مصاري، عدة زباين، موبايل). وكثير منها بيكتشفه لحاله. وعلى أساس الجواب بيعطيك مسار واضح، وبيستنى موافقتك قبل كل خطوة مهمة.
+
+## أي أمر ومتى؟
+
+| متى | الأمر |
+| --- | --- |
+| بداية أي شغل | `/dragon:start` |
+| قبل نشر أي تعديل | `/dragon:review` |
+| قبل إصدار أو تسليم لزبون | `/dragon:qa` |
+| قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (16 مجال) |
+| مشروع جديد | `/dragon:new-project` |
+| بعد الفحص | `/dragon:fix-red` |
+
+## حماية قواعد البيانات
+
+- الوكيل بيستعمل مستخدم تجريبي ما بيقدر يلمس إلا القواعد اللي اسمها بينتهي بـ `_test` (ملف `prompts/14-db-lockdown.md`، **الإنسان بينفّذه**).
+- قبل أي تشغيل، الوكيل بيعرض قائمة القواعد اللي شايفها، **وإذا شاف قاعدة حقيقية بيوقف فورًا.**
+- الحارس بيمنع: حذف أو إنشاء القواعد، و `root`، والاتصال بـ socket، والعنوان بمتغيّر، واختبارات Laravel والإعدادات مخزّنة.
 
 ## القواعد اللي ما بتتغيّر
 
