@@ -38,6 +38,31 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | **QA before a release or handover** | `/dragon:qa`: manual checklist per screen, device and browser matrix, regression suite, client UAT with sign-off, bug lifecycle |
 | **Before deploying a change** | `/dragon:review`: parallel reviewers on the diff (code, QA, security, UI, and performance/data/operations when touched), with a clear go/no-go and deploy steps |
 
+## Problems developers face, and how Dragon solves them
+
+AI coding agents write code fast, but speed is not the same as quality. An analysis of 470 pull requests found that AI-assisted pull requests had about **1.7× more issues** than human-written ones, including more logic and security issues ([CodeRabbit, 2025](https://www.theregister.com/2025/12/17/ai_code_bugs/)). The 2025 DORA report describes AI as an **amplifier**: it strengthens disciplined teams and magnifies the problems of disorganized ones ([DORA](https://cloud.google.com/blog/products/ai-machine-learning/from-adoption-to-impact-putting-the-dora-ai-capabilities-model-to-work)). Dragon adds the discipline.
+
+| # | The problem | What it looks like | How Dragon solves it |
+| --- | --- | --- | --- |
+| 1 | **The code becomes the spec** | Basic business rules ("can a customer top up after expiry?") surface months later in a check | Spec before code ([`new-project/`](new-project)), open questions logged in `owner-decisions.md` |
+| 2 | **Security added at the end** | File uploads that can run code on the server; secrets in logs | Secure foundation before any feature (stage 3), 16-area checks, `/dragon:review` on every change |
+| 3 | **Money rules nobody wrote down** | Double click = double charge; negative balances; holds never released | "Invariants" section in the spec, mandatory money scenarios and tests |
+| 4 | **Permissions checked only in the UI** | A read-only user can change bank details through a direct request | Role × action table; one test per cell |
+| 5 | **Customers not isolated** | One customer sees or writes another customer's data | Isolation in the foundation; a test that walks every route |
+| 6 | **Leftovers from templates** | Disabled features whose routes still work | Legacy-residue check in `production-ready` |
+| 7 | **Agents with too much power** | An agent wipes a real database, or runs with every secret | [Database safety](#database-safety), safety guard, no coding agents as production AI engines |
+| 8 | **No staging** | Deploy, rollback and load are never tried before launch | Staging is a red blocker in every check |
+| 9 | **Backups never restored** | The backup key lives on the same server | Restore test in week one and every month |
+| 10 | **Many tests, weak tests** | Thousands of tests that don't catch real bugs | Tests from the spec by a separate agent, mutation testing on money and permissions |
+| 11 | **Huge changes nobody can review** | One prompt, 3,000 changed lines | Small slices, Definition of Done, `/dragon:review` with five reviewers |
+| 12 | **The agent grades its own work** | "Done ✅" with no proof | A separate reviewer with a clean context, then a human; "prove, don't claim" |
+| 13 | **Checks that miss half the picture** | A check that only looks at one area | 16-area coverage table; an empty area means the check is not done |
+| 14 | **Noisy reports** | 300 "red scenarios", 30 real bugs | Confirmed bugs counted separately, evidence levels ✔️ 📖 ❔, one findings log |
+| 15 | **AI features that leak or cost too much** | Prompt injection, one customer suspends a shared API key, surprise bills | [`ai-kits/`](ai-kits): MCP and agent security, Gemini in production |
+| 16 | **Arabic interfaces that break** | Mixed text in the wrong order; inputs reject ٠١٢٣ | `arabic-rtl-ui` skill and QA checks |
+| 17 | **Nobody tests like a user** | Works on Chrome, broken on iPhone Safari | `/dragon:qa`: manual checklist, device matrix, regression suite, client UAT |
+| 18 | **Security knowledge goes stale** | New framework CVEs every month | An update agent that opens a reviewed pull request every week |
+
 ### Which command, when?
 
 | When | Command |
@@ -111,6 +136,89 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ---
 
 <div dir="rtl">
+
+## المشاكل اللي بتواجه المبرمجين، وكيف Dragon بيحلّها
+
+وكلاء البرمجة بالذكاء الاصطناعي بيكتبوا كود بسرعة كبيرة. **بس السرعة مش جودة.** دراسة على 470 طلب تعديل لقت إنه الكود اللي فيه ذكاء اصطناعي فيه **مشاكل أكثر بحوالي 1.7 مرة** من كود البشر، وخصوصًا بالمنطق والأمان. وتقرير DORA 2025 بيوصف الذكاء الاصطناعي إنه **«مكبّر»:** بيكبّر قوة الفريق المنظّم، وبيكبّر فوضى الفريق غير المنظّم.
+**Dragon بيعطي النظام اللي ناقص.** هاي أهم المشاكل، كل وحدة مع مثال وحل:
+
+### 1. الكود بيصير هو المواصفات
+**المشكلة:** المبرمج بيكتب للوكيل جملة، والوكيل بيخمّن الباقي. ما حدا بيكتب قواعد الشغل.
+**مثال:** بعد شهور بيطلع سؤال «الزبون بيقدر يشحن رصيد بعد ما ينتهي اشتراكه؟»، وما حدا بيعرف الجواب، والكود بيعمل إشي عشوائي.
+**الحل:** المواصفات **قبل** الكود. الوكيل بيسأل صاحب المشروع سؤال سؤال، وبيسجّل كل جواب بملف `owner-decisions.md`، وما بيكتب سطر كود قبل ما تخلص الأسئلة.
+
+### 2. الأمان بينضاف بالآخر
+**المشكلة:** الكل بيبني الميزات أول، وبيفكر بالأمان قبل الإطلاق بيوم.
+**مثال:** رفع صورة بيسمح برفع ملف بيشتغل على السيرفر، أو كلمات سر بتطلع بالسجلات.
+**الحل:** «الأساس الآمن» قبل أي ميزة: الدخول والصلاحيات والعزل والنسخ الاحتياطي. وفحص 16 مجال قبل الإطلاق، و `/dragon:review` قبل كل نشر.
+
+### 3. قواعد المصاري مش مكتوبة
+**المشكلة:** المصاري أكثر مكان بتضر فيه الأخطاء، وأقل مكان بينكتبله اختبارات.
+**مثال:** الزبون ضغط زر الدفع مرتين، فانخصم منه مرتين. أو رصيد صار بالسالب.
+**الحل:** قسم «قواعد ثابتة» بالمواصفات: ضغطتين = عملية وحدة، وما في رصيد سالب، وكل حركة إلها سجل. ولكل قاعدة اختبار.
+
+### 4. الصلاحيات بتنفحص بالواجهة بس
+**المشكلة:** الزر مخفي عن الموظف، بس الطلب نفسه لسا شغّال إذا انبعت مباشرة.
+**مثال:** موظف بصلاحية محدودة بيقدر يغيّر حساب البنك تبع المتجر.
+**الحل:** جدول صلاحيات (كل دور × كل عملية)، **واختبار لكل خانة** على السيرفر، مش على الواجهة.
+
+### 5. الزباين مش معزولين عن بعض
+**المشكلة:** بالأنظمة اللي فيها زباين كثير، استعلام واحد بدون فلتر بيكشف بيانات الكل.
+**مثال:** زبون بيغيّر رقم بالرابط، فبيشوف فاتورة زبون ثاني.
+**الحل:** العزل من أول يوم، واختبار بيجرّب **كل الروابط** بزبونين مختلفين.
+
+### 6. بقايا القوالب الجاهزة
+**المشكلة:** المشروع مبني على قالب، والميزات اللي ما بدنا إياها «مطفية» بس روابطها لسا شغّالة.
+**الحل:** فحص خاص للبقايا: كل ميزة مطفية، روابطها كمان مسكّرة؟
+
+### 7. وكيل عنده صلاحيات أكثر من اللازم
+**المشكلة:** الوكيل بيقدر يوصل لقاعدة البيانات الحقيقية أو لكل الأسرار، وما بيلتزم دايمًا بالتعليمات.
+**مثال:** شركات معروفة خسرت قاعدة الإنتاج كاملة بثواني بسبب وكيل.
+**الحل:** [حماية قواعد البيانات](#حماية-قواعد-البيانات): مستخدم محصور، وفحص قبل التشغيل، وحارس بيمنع الأوامر الخطيرة.
+
+### 8. ما في بيئة تجريبية (staging)
+**المشكلة:** النشر والرجوع واختبار الضغط ما بينجرّبوا إلا على الزباين الحقيقيين.
+**الحل:** staging شرط أحمر بكل فحص، ومن أول أسبوع بالمشروع الجديد.
+
+### 9. نسخ احتياطية ما انجرّبت
+**المشكلة:** في نسخة، بس ما حدا جرّب يسترجعها. أو المفتاح محفوظ على نفس السيرفر.
+**الحل:** تجربة استرجاع حقيقية بأول أسبوع، وكل شهر، ونسخة بمكان ثاني ما بيوصله الوكيل.
+
+### 10. اختبارات كثيرة بس ضعيفة
+**المشكلة:** آلاف الاختبارات بتنجح، بس ما بتمسك الأخطاء الحقيقية.
+**الحل:** الاختبارات بتنكتب من المواصفات بوكيل منفصل، **قبل** الكود. وفحص قوة الاختبارات (Mutation) على ملفات المصاري والصلاحيات.
+
+### 11. تعديلات ضخمة ما حدا بيقدر يراجعها
+**المشكلة:** برومت واحد بيغيّر 3,000 سطر، والمراجع بيوافق بدون ما يقرأ.
+**الحل:** ميزة صغيرة بالمرة، و«تعريف خلصنا»، و `/dragon:review` بخمس مراجعين: الكود، والاختبار، والأمان، والواجهة، والأداء.
+
+### 12. الوكيل بيصحّح شغله بنفسه
+**المشكلة:** الوكيل بيحكي «خلصت ✅» بدون دليل.
+**الحل:** وكيل ثاني بسياق نظيف بيراجع، وبعده إنسان. وقاعدة ثابتة: **«أثبت، لا تدّعي»**، يعني نتيجة الاختبارات والأوامر مكتوبة.
+
+### 13. فحص بيشوف نص الصورة
+**المشكلة:** الفحص بيركّز على مجال واحد وبينسى الباقي.
+**الحل:** جدول تغطية لـ 16 مجال بأول كل تقرير. **أي مجال فاضي = الفحص مش كامل.**
+
+### 14. تقارير بتخوّف أكثر ما بتفيد
+**المشكلة:** «300 سيناريو أحمر»، والأخطاء الحقيقية 30.
+**الحل:** الأخطاء المؤكدة بتنعد لحالها، وكل ملاحظة إلها درجة دليل (✔️ مؤكدة بالتشغيل / 📖 من قراءة الكود / ❔ مشروطة)، وسجل مشاكل واحد بأرقام ثابتة.
+
+### 15. ميزات الذكاء الاصطناعي بتسرّب أو بتكلّف
+**المشكلة:** زبون بيكتب تعليمات مخبّاة، فالوكيل بيسرّب بيانات. أو زبون واحد بيوقّف مفتاح الذكاء الاصطناعي على الكل. أو فاتورة مفاجئة.
+**الحل:** حزم جاهزة بـ `ai-kits/`: أمان MCP والوكلاء (متطلبات و44 تجربة هجوم)، و Gemini بالإنتاج (المفاتيح، وسقف الصرف، والموديلات اللي رح توقف).
+
+### 16. الواجهات العربية بتخرب
+**المشكلة:** النص المختلط عربي وإنجليزي بيتلخبط، والحقول بترفض الأرقام العربية ٠١٢٣.
+**الحل:** مهارة `arabic-rtl-ui`، وبنود عربي بكل مراجعة وبالـ QA.
+
+### 17. ما حدا بيجرّب زي المستخدم
+**المشكلة:** النظام شغّال على Chrome، وخربان على آيفون.
+**الحل:** `/dragon:qa`: فحص يدوي لكل شاشة، وجدول أجهزة ومتصفحات، واختبارات رجوع قبل كل إصدار، وتجربة الزبون مع توقيعه.
+
+### 18. معلومات الأمان بتصير قديمة
+**المشكلة:** كل شهر بتطلع ثغرات جديدة بالأطر والمكتبات.
+**الحل:** وكيل تحديث بيدوّر كل أسبوع بالمصادر الرسمية، وبيحدّث الفحوصات، وبيفتح طلب تعديل بيراجعه إنسان.
 
 ## البداية السريعة
 
