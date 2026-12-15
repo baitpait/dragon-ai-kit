@@ -26,6 +26,14 @@ if [ "${DRAGON_ALLOW_DB_ADMIN:-0}" != "1" ]; then
   echo "$input" | grep -qiE '(mysql|mysqldump|mariadb|mysqladmin)[^|;&"]*([[:space:]]-u[[:space:]]*root|--user[= ]root)' && block "استعمال MySQL بالمستخدم root"
   echo "$input" | grep -qiE '(psql|pg_dump|pg_restore|createdb|dropdb)[^|;&"]*([[:space:]]-U[[:space:]]*postgres|--username[= ]postgres)' && block "استعمال PostgreSQL بالمستخدم postgres"
   echo "$input" | grep -qiE '(^|[[:space:]"])(createdb|mysqladmin[^|;&"]*[[:space:]]create)[[:space:]]' && block "إنشاء قاعدة بيانات"
+  # اتصال مباشر بملف socket (درس حقيقي: socket «معزول» طلع واصل للـ MySQL الحقيقي)
+  echo "$input" | grep -qiE '(mysql|mysqldump|mariadb|mysqladmin|psql)[^|;&"]*([[:space:]]-S[[:space:]]*/|--socket[= ])' && block "اتصال مباشر بقاعدة بيانات عن طريق socket (استعمل حاوية أو SQLite، أو اطلب من الإنسان)"
+fi
+
+# 1c) اختبارات Laravel والإعدادات مخزّنة بالكاش = خطر تمسح القاعدة الحقيقية
+if echo "$input" | grep -qiE '(artisan[[:space:]]+test|vendor/bin/(phpunit|pest)|(^|[[:space:]"])(phpunit|pest)([[:space:]]|"|$))'; then
+  dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+  [ -f "$dir/bootstrap/cache/config.php" ] && block "تشغيل الاختبارات والإعدادات مخزّنة (bootstrap/cache/config.php). خلّي الإنسان يشغّل: php artisan config:clear"
 fi
 
 # 2) Git الخطير

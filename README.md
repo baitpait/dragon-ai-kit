@@ -46,7 +46,7 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
 | [`commands/`](commands) | Plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, and more |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
-| [`security-intel/`](security-intel) | 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
+| [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
 | [`hooks/`](hooks) | Safety guard (blocks destructive commands and secret reads) and a tests guard |
@@ -83,6 +83,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 - **The writer never reviews itself.** A separate agent with a clean context reviews, then a human.
 - **Prove, don't claim.** Show test and command output.
 - **One findings log.** Stable IDs and evidence levels (✔️ run / 📖 read / ❔ depends on server values).
+- **Databases are locked, not trusted.** Agents get a test-only database user, tests run in memory or in a throwaway container, and every run starts with a preflight that stops if a real database is visible.
 - **Safe by default.** Checks are read-only, attack tests run only on local or staging, secrets are never printed, nothing is pushed without a request, and reports live outside the project and outside this repo.
 
 ---

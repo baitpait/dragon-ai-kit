@@ -6,6 +6,7 @@
 - `security-intel/2026-threats.md`: التهديدات العامة
 - `security-intel/languages.md`: حسب اللغة
 - `ai-kits/mcp-and-agent/01-research.md` و `03-requirements.md` و `04-attack-tests.md` و `07-tools.md` و `08-firewalls.md` و `09-mcp-gateway.md`
+- `security-intel/database-safety.md`
 - `ai-kits/gemini/01-gemini-problems-solutions.md` و `02-user-prompts-and-shared-key.md`
 
 ---
