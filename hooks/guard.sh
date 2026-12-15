@@ -26,6 +26,8 @@ if [ "${DRAGON_ALLOW_DB_ADMIN:-0}" != "1" ]; then
   echo "$input" | grep -qiE '(mysql|mysqldump|mariadb|mysqladmin)[^|;&"]*([[:space:]]-u[[:space:]]*root|--user[= ]root)' && block "استعمال MySQL بالمستخدم root"
   echo "$input" | grep -qiE '(psql|pg_dump|pg_restore|createdb|dropdb)[^|;&"]*([[:space:]]-U[[:space:]]*postgres|--username[= ]postgres)' && block "استعمال PostgreSQL بالمستخدم postgres"
   echo "$input" | grep -qiE '(^|[[:space:]"])(createdb|mysqladmin[^|;&"]*[[:space:]]create)[[:space:]]' && block "إنشاء قاعدة بيانات"
+  # العنوان أو الخيارات بمتغيّر (درس حقيقي: بـ zsh ما انقسم وراح للسيرفر الحقيقي)
+  echo "$input" | grep -qiE '(^|[[:space:]"])(mysql|mysqldump|mariadb|mysqladmin|psql|pg_dump)[[:space:]]+\$[{A-Za-z_]' && block "خيارات الاتصال بمتغيّر. اكتب العنوان والمنفذ صريحين بالأمر (-h127.0.0.1 -P<المنفذ>)"
   # اتصال مباشر بملف socket (درس حقيقي: socket «معزول» طلع واصل للـ MySQL الحقيقي)
   echo "$input" | grep -qiE '(mysql|mysqldump|mariadb|mysqladmin|psql)[^|;&"]*([[:space:]]-S[[:space:]]*/|--socket[= ])' && block "اتصال مباشر بقاعدة بيانات عن طريق socket (استعمل حاوية أو SQLite، أو اطلب من الإنسان)"
 fi
