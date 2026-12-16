@@ -19,11 +19,18 @@ jobs:
         run: bash tests/guard-test.sh
       - name: Automatic memory tests (start, archive with secrets removed, block finishing without memory)
         run: bash tests/memory-test.sh
+      - name: Isolated test database script tests (stubbed docker)
+        run: bash tests/testdb-test.sh
+      - name: Arabic UX kit tests (PHP and JavaScript)
+        run: |
+          php tests/php-mini-runner.php kits/arabic-ux/laravel
+          for f in kits/arabic-ux/laravel/lang/*/*.php kits/arabic-ux/laravel/app/Support/*.php kits/arabic-ux/laravel/tests/*/*.php; do php -l "$f" >/dev/null; done
+          node --test kits/arabic-ux/js/arabic.test.mjs
       - name: Public repo hygiene (no secrets, env files, reports, private paths)
         run: bash tests/public-check.sh
       - name: Scripts parse
         run: |
-          for f in hooks/*.sh tests/*.sh; do bash -n "$f"; done
+          for f in hooks/*.sh tests/*.sh tools/*.sh; do bash -n "$f"; done
           python3 -m py_compile hooks/memory-archive.py
           for f in plugins/dragon-ux/skills/dragon-ux/scripts/*.mjs; do node --check "$f"; done
       - name: Secret scan

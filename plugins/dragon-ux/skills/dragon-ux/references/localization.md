@@ -18,6 +18,8 @@ Authority: N = normative criterion/format; P = provider guidance; R = research r
 
 ## RTL
 
+Practical Arabic/RTL checklist (mirroring, bidi, numbers, money, dates, fonts, writing style, search, test strings): [arabic.md](arabic.md).
+
 <a id="i18n-02"></a>
 ### I18N-02 — RTL and actual rendering
 

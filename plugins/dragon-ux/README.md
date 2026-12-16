@@ -63,6 +63,10 @@ Report commands do not change files unless you ask for fixes. Findings use **Whe
 - Confirmation in proportion to the risk: undo for small actions, a clear confirm for dangerous ones.
 - Labels, buttons, success messages, translations, numbers, dates and currency in any locale.
 
+## Arabic and RTL
+
+For Arabic or any RTL interface, Dragon UX applies a practical checklist ([`references/arabic.md`](skills/dragon-ux/references/arabic.md)): direction setup, what mirrors and what doesn't, mixed-direction text, numbers, money (₪ / JOD / $), dates and plurals, Arabic fonts, writing style, Arabic search, and real test strings. Ready messages and code live in Dragon's [`kits/arabic-ux`](../../kits/arabic-ux).
+
 ## License
 
 MIT © 2026 Bait Pait. Bundled XML parser keeps its own licenses (see `skills/dragon-ux/NOTICE.md`).

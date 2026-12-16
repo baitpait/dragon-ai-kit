@@ -20,6 +20,9 @@
 - [Inputs and messages skill](https://github.com/baitpait/dragon-ai-kit/blob/main/skills/inputs-messages/SKILL.md): area 17 of Dragon checks; input map with scenarios (Palestinian phone numbers, Arabic-Indic digits, Arabic search normalization, double submit, uploads, IDs in URLs) and a messages map (loading, success, failure, unknown outcome, empty states, confirmation)
 - [Dragon UX plugin](https://github.com/baitpait/dragon-ai-kit/tree/main/plugins/dragon-ux): UI and UX design and review for Claude Code: states, copy, forms, accessibility (WCAG 2.2 AA), mobile, RTL and any language, design systems, information architecture, user flows, SEO and GEO. Install: `/plugin install dragon-ux@baitpait`
 
+- [Arabic UX kit](https://github.com/baitpait/dragon-ai-kit/tree/main/kits/arabic-ux): Arabic/English UI message catalog, plain-Arabic Laravel validation translations, Palestinian phone normalization, Arabic search normalization and amount parsing (PHP and JavaScript) with tests
+- [Isolated test database script](https://github.com/baitpait/dragon-ai-kit/blob/main/tools/test-db.sh): one command for a Docker MySQL/PostgreSQL test database bound to 127.0.0.1 on a separate port, in-memory, least-privilege user, with a preflight check
+
 ## AI agent and MCP security
 - [MCP and in-app agent kit](https://github.com/baitpait/dragon-ai-kit/blob/main/ai-kits/mcp-and-agent/00-START-HERE.md): threat model, requirements, 44 attack tests, evals, gateways, firewalls
 - [Gemini API in production](https://github.com/baitpait/dragon-ai-kit/blob/main/ai-kits/gemini/01-gemini-problems-solutions.md): keys, spend caps, model deprecations, images and video, shared keys

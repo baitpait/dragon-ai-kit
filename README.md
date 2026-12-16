@@ -80,7 +80,8 @@ From the idea to production and back: every release is reviewed, checked after d
 | Starting anything | `/dragon:start` |
 | Before deploying any change | `/dragon:review` |
 | Before a release or a client handover | `/dragon:qa` |
-| Forms, inputs and messages | `/dragon:inputs` |
+| Forms, inputs and messages | `/dragon:inputs` + [`kits/arabic-ux`](kits/arabic-ux) |
+| A safe test database | `tools/test-db.sh up` → `check` → `env` |
 | UI and UX review or redesign | `/dragon-ux:audit`, `/dragon-ux:flow-audit`, `/dragon-ux:redesign` ([Dragon UX](plugins/dragon-ux)) |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
@@ -117,6 +118,8 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
 | [`plugins/dragon-ux/`](plugins/dragon-ux) | **Dragon UX**, a second plugin: UI and UX design and review (states, messages, forms, accessibility, mobile, RTL, design systems, flows, SEO, GEO) |
+| [`kits/arabic-ux/`](kits/arabic-ux) | Ready Arabic UX kit: message catalog (AR/EN), plain-Arabic `lang/ar/validation.php`, Palestinian phone and Arabic search/amount helpers (PHP + JS), 51 tests, scenario test templates |
+| [`tools/test-db.sh`](tools/test-db.sh) | One command for an isolated test database (Docker, 127.0.0.1, separate port, in-memory data, no root) with a preflight check |
 | [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders), automatic memory (loads memory at session start, archives every chat with secrets removed, blocks finishing without updating memory) and a tests guard |
 | [`prompts/`](prompts) | Copy-paste prompts 00–24 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
 
@@ -290,7 +293,8 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | بداية أي شغل | `/dragon:start` |
 | قبل نشر أي تعديل | `/dragon:review` |
 | قبل إصدار أو تسليم لزبون | `/dragon:qa` |
-| النماذج والخانات والرسائل | `/dragon:inputs` |
+| النماذج والخانات والرسائل | `/dragon:inputs` والحزمة الجاهزة [`kits/arabic-ux`](kits/arabic-ux) |
+| قاعدة بيانات تجريبية آمنة | `tools/test-db.sh up` ثم `check` ثم `env` |
 | فحص الواجهة أو إعادة تصميمها | `/dragon-ux:audit` و `/dragon-ux:flow-audit` و `/dragon-ux:redesign` |
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (17 مجال) |
 | مشروع جديد | `/dragon:new-project` |
