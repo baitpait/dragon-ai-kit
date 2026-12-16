@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "authority": "Bait Pait house identity; authored by the owner, not a preference dataset",
+  "accessed": "2026-12-16",
+  "profiles": [
+    {
+      "id": "bait-pait-house",
+      "name": "Bait Pait house identity",
+      "family": "brand",
+      "domains": [
+        "enterprise",
+        "commerce",
+        "saas",
+        "operations",
+        "arabic",
+        "bait-pait"
+      ],
+      "goal": "Bait Pait products and client systems that should carry the company identity: Arabic-first, clear and trustworthy",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 1,
+        "radius": 2,
+        "motion": 1,
+        "imagery": 1
+      },
+      "composition": "RTL-first layout; clear page title and one primary action per screen; cards or tables with generous row height; purple reserved for primary actions, active navigation and key highlights",
+      "typography": "Cairo for Arabic and Latin UI (headings 600-700, body 400); tabular numerals for amounts; Arabic body 16px with line-height about 1.7; no letter-spacing or uppercase on Arabic",
+      "signature": "Deep purple (#5b1a8a) primary with white text, soft lavender tints for selected and hover states, house-and-chain logo kept unmirrored at the inline start of the header",
+      "antiPatterns": [
+        "Purple for every element, which removes hierarchy",
+        "Purple text on dark backgrounds",
+        "Mirroring the logo in RTL",
+        "Decorative gradients behind data tables",
+        "Using purple alone to signal errors or status"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 10,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.7,
+        "surface": "#FFFFFF",
+        "foreground": "#1F1430",
+        "accent": "#5B1A8A"
+      },
+      "recipe": [
+        "Structure: RTL-first, one primary purple action per screen, secondary actions outlined or text.",
+        "Type/content: Cairo across Arabic and Latin; amounts with currency (₪ / JOD / $) and tabular numerals.",
+        "Color: accent #5B1A8A (white text on it), tint #F3ECF9 for selected/hover, border #E4D7F0, muted text #5E5470; status colors stay semantic (green success, red error, amber warning), never purple.",
+        "Interaction: visible focus ring in accent at 2px with offset; messages from the Dragon Arabic messages catalog."
+      ],
+      "responsive": "Mobile first at 360px; keep the primary action reachable; tables become stacked rows with label-value pairs; test 320px.",
+      "rtl": "Arabic is the primary direction: logical properties, isolated LTR values (phones, invoice numbers, emails), Levantine month names, no mirrored logo.",
+      "motion": "Short, functional transitions (150-200ms) for state changes only; honor reduced motion.",
+      "tokenPolicy": "Use for Bait Pait's own products and for clients who chose the house identity. For a client with its own identity, map that identity first and use this only for structure. Measure contrast of every rendered pair.",
+      "sources": [
+        "Bait Pait company identity (purple #5b1a8a, Cairo)",
+        "https://fonts.google.com/specimen/Cairo"
+      ],
+      "avoidDomains": [
+        "clients with their own brand"
+      ]
+    }
+  ]
+}

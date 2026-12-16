@@ -2,6 +2,7 @@
 
 <h1 align="center">Dragon UX</h1>
 <p align="center"><b>UI and UX design, review and fixing for AI coding agents. Part of the Dragon family by Bait Pait.</b></p>
+<p align="center" dir="rtl"><a href="README-ar.md">الشرح بالعربي</a></p>
 
 Dragon UX helps Claude Code build and review interfaces the way a careful product designer would: clear states and messages, forms that keep the user's input, accessibility (WCAG 2.2 AA), mobile and responsive layouts, any language and direction (Arabic RTL included), design systems, user flows, SEO and AI-search visibility (GEO).
 

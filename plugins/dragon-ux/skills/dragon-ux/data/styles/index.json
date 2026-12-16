@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "profileCount": 32,
+  "profileCount": 33,
   "axisScale": "0..4 descriptive features; tonalContrast is not WCAG contrast",
   "profiles": [
     {
@@ -386,6 +386,21 @@
         "tools"
       ],
       "goal": "Help a person finish one practice session with minimal distraction"
+    },
+    {
+      "id": "bait-pait-house",
+      "name": "Bait Pait house identity",
+      "family": "brand",
+      "file": "brand.json",
+      "domains": [
+        "enterprise",
+        "commerce",
+        "saas",
+        "operations",
+        "arabic",
+        "bait-pait"
+      ],
+      "goal": "Bait Pait products and client systems that should carry the company identity: Arabic-first, clear and trustworthy"
     }
   ]
 }

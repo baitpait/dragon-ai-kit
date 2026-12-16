@@ -82,6 +82,8 @@ From the idea to production and back: every release is reviewed, checked after d
 | Before a release or a client handover | `/dragon:qa` |
 | Forms, inputs and messages | `/dragon:inputs` + [`kits/arabic-ux`](kits/arabic-ux) |
 | A safe test database | `tools/test-db.sh up` → `check` → `env` |
+| Real screenshots as evidence | `/dragon:screenshots` (`tools/screenshots.mjs`) |
+| Try Dragon on a real project | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
 | UI and UX review or redesign | `/dragon-ux:audit`, `/dragon-ux:flow-audit`, `/dragon-ux:redesign` ([Dragon UX](plugins/dragon-ux)) |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
@@ -112,7 +114,7 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
 | [`skills/`](skills) | 13 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `inputs-messages`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | 29 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
+| [`commands/`](commands) | 31 plugin commands: `/dragon:start`, `inputs`, `screenshots`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
@@ -295,6 +297,8 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | قبل إصدار أو تسليم لزبون | `/dragon:qa` |
 | النماذج والخانات والرسائل | `/dragon:inputs` والحزمة الجاهزة [`kits/arabic-ux`](kits/arabic-ux) |
 | قاعدة بيانات تجريبية آمنة | `tools/test-db.sh up` ثم `check` ثم `env` |
+| صور حقيقية للشاشات كدليل | `/dragon:screenshots` |
+| تجربة Dragon على مشروع حقيقي | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
 | فحص الواجهة أو إعادة تصميمها | `/dragon-ux:audit` و `/dragon-ux:flow-audit` و `/dragon-ux:redesign` |
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (17 مجال) |
 | مشروع جديد | `/dragon:new-project` |

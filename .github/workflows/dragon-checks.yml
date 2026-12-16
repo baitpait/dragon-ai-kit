@@ -21,6 +21,10 @@ jobs:
         run: bash tests/memory-test.sh
       - name: Isolated test database script tests (stubbed docker)
         run: bash tests/testdb-test.sh
+      - name: Screenshot tool safety (local or staging only)
+        run: |
+          node --check tools/screenshots.mjs
+          bash tests/screenshots-test.sh
       - name: Arabic UX kit tests (PHP and JavaScript)
         run: |
           php tests/php-mini-runner.php kits/arabic-ux/laravel

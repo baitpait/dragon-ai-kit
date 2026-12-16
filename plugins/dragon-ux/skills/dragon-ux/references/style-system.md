@@ -4,6 +4,9 @@ Use for redesign, style discovery/detection/comparison/application and concrete 
 
 ## Library routing
 
+**Project identity first.** If the project has `design/identity.md` and its tokens (created by Dragon's `design-identity` skill), that identity is the source of truth: map every choice to it and use the library only for structure. The house profile `bait-pait-house` (purple #5B1A8A, Cairo, Arabic-first) is for Bait Pait's own products and for clients who chose the house identity; never apply it over a client's own brand.
+
+
 Start with [the compact index](../data/styles/index.json), or use the optional `scripts/design-engine.mjs styles --query "..." --domain enterprise --limit 3`. Load only shortlisted profile IDs using `show ID`, or the indexed family file. Do not load the entire library for every task. `show` includes composition, tokens, anti-patterns and adaptation. Short copy fixes skip this library completely.
 
 <a id="style-01"></a>
