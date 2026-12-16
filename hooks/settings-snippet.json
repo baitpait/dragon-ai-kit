@@ -1,5 +1,15 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/memory.sh\" start"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash|Edit|Write|MultiEdit",
@@ -11,13 +21,41 @@
         ]
       }
     ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/memory.sh\" archive"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/memory.sh\" archive"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/memory.sh\" check"
+          },
+          {
+            "type": "command",
             "command": "bash \"$HOME/.claude/hooks/run-tests.sh\"",
             "timeout": 900
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/memory.sh\" archive"
           }
         ]
       }

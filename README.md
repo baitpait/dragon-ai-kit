@@ -56,6 +56,7 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | 10 | **Many tests, weak tests** | Thousands of tests that don't catch real bugs | Tests from the spec by a separate agent, mutation testing on money and permissions |
 | 11 | **Huge changes nobody can review** | One prompt, 3,000 changed lines | Small slices, Definition of Done, `/dragon:review` with five reviewers |
 | 12 | **The agent grades its own work** | "Done ✅" with no proof | A separate reviewer with a clean context, then a human; "prove, don't claim" |
+| 12b | **The agent forgets** | Every session starts empty; a long chat gets compacted and details vanish; the same question is asked twice; a fix breaks something fixed last month | **Automatic memory, no one has to ask:** the agent documents as it works in `docs/memory/` (where we stopped, project map, decisions, changes, lessons, open issues, where each problem was found, session summaries); memory loads at the start of every session; every chat is archived word for word (secrets removed) outside the project; a guard won't let the agent finish if it changed files without updating memory |
 | 13 | **Checks that miss half the picture** | A check that only looks at one area | 17-area coverage table; an empty area means the check is not done |
 | 13b | **A live leak found at the end of a long check** | Customer data exposed for hours while the check keeps running | Emergency mode: on a live site, an unauthenticated leak stops the check, alerts the owner, proposes a quick mitigation and a log check for exploitation |
 | 13c | **Findings nobody can act on** | "There is an IDOR somewhere in orders" | A 16-section dossier per finding, written at discovery and updated by every fix and retest |
@@ -116,7 +117,7 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
 | [`plugins/dragon-ux/`](plugins/dragon-ux) | **Dragon UX**, a second plugin: UI and UX design and review (states, messages, forms, accessibility, mobile, RTL, design systems, flows, SEO, GEO) |
-| [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders) and a tests guard |
+| [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders), automatic memory (loads memory at session start, archives every chat with secrets removed, blocks finishing without updating memory) and a tests guard |
 | [`prompts/`](prompts) | Copy-paste prompts 00–24 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
 
 ## Quick start
@@ -217,6 +218,10 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ### 12. الوكيل بيصحّح شغله بنفسه
 **المشكلة:** الوكيل بيحكي «خلصت ✅» بدون دليل.
 **الحل:** وكيل ثاني بسياق نظيف بيراجع، وبعده إنسان. وقاعدة ثابتة: **«أثبت، لا تدّعي»**، يعني نتيجة الاختبارات والأوامر مكتوبة.
+
+### 12b. الوكيل بينسى
+**المشكلة:** كل جلسة بتبلّش فاضية. المحادثة الطويلة بتنختصر وبتضيع تفاصيل. نفس السؤال بينسأل مرتين، والتصليح بيكسر إشي انصلح الشهر الماضي.
+**الحل:** **ذاكرة تلقائية، بدون ما حدا يطلب.** الوكيل بيوثّق وهو شغّال بـ `docs/memory/`: وين وصلنا، وخريطة المشروع، والقرارات، والتعديلات، والدروس، والمشاكل المفتوحة، ووين انلقت كل مشكلة، وملخص كل جلسة. الذاكرة بتنقرأ لحالها أول كل جلسة. وكل محادثة بتتأرشف حرف حرف (بعد شيل الأسرار) برّا المشروع. وحارس ما بيخلّي الوكيل يخلّص إذا عدّل ملفات وما حدّث الذاكرة.
 
 ### 13. فحص بيشوف نص الصورة
 **المشكلة:** الفحص بيركّز على مجال واحد وبينسى الباقي.

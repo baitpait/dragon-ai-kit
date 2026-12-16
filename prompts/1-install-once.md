@@ -14,7 +14,7 @@
 إذا في مجلد بنفس الاسم موجود، استبدل ملف SKILL.md فيه بس.
 
 ## 2. الحراس (Hooks)
-- انسخ hooks/guard.sh و hooks/run-tests.sh إلى ~/.claude/hooks/ (استبدل إذا موجودين).
+- انسخ hooks/guard.sh و hooks/run-tests.sh و hooks/memory.sh و hooks/memory-archive.py إلى ~/.claude/hooks/ (استبدل إذا موجودين). وخلّي نسخة الريبو بـ ~/dragon-ai-kit (منها بتنقرأ قوالب الذاكرة).
 - اقرأ ~/.claude/settings.json إذا موجود.
 - ادمج فيه محتوى hooks/settings-snippet.json بدون ما تمسح أي إعداد موجود.
   إذا الحراس مضافين قبل، لا تضيفهم مرة ثانية.

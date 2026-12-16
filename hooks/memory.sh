@@ -1,0 +1,119 @@
+#!/bin/bash
+# ذاكرة Dragon التلقائية (بيت البرمجيات). بتشتغل لحالها، بدون ما حدا يطلب.
+#
+#   memory.sh start    ← SessionStart: بتعرض الذاكرة للوكيل أول الجلسة (وبعد كل اختصار)
+#   memory.sh archive  ← PreCompact و SessionEnd و Stop: بتأرشف المحادثة كاملة، حرف حرف
+#   memory.sh check    ← Stop: إذا الوكيل عدّل ملفات وما حدّث الذاكرة، ما بيخلّص قبل ما يحدّثها
+#
+# الذاكرة المرتبة: جوا المشروع بـ docs/memory/ (بتنحفظ مع الكود).
+# الأرشيف الكامل: برّا المشروع بـ ~/dragon-reports/<اسم-المشروع>/sessions/ (ما بينرفع على أي ريبو).
+# الأسرار بتنشال من الأرشيف قبل الحفظ.
+#
+# متغيرات اختيارية:
+#   DRAGON_REPORTS      مكان التقارير (الافتراضي ~/dragon-reports)
+#   DRAGON_MEMORY_OFF=1 إيقاف الذاكرة التلقائية لهالجلسة
+
+mode="${1:-}"
+input="$(cat)"
+[ "${DRAGON_MEMORY_OFF:-0}" = "1" ] && exit 0
+
+field() { # field <name> : قراءة حقل نصي من JSON الإدخال
+  if command -v python3 >/dev/null 2>&1; then
+    printf '%s' "$input" | python3 -c 'import json,sys
+try: v=json.load(sys.stdin).get(sys.argv[1],"")
+except Exception: v=""
+print(str(v).lower() if isinstance(v,bool) else v)' "$1" 2>/dev/null
+  else
+    printf '%s' "$input" | sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\{0,1\}\([^\",}]*\)\"\{0,1\}.*/\1/p" | head -n1
+  fi
+}
+
+dir="${CLAUDE_PROJECT_DIR:-$(field cwd)}"
+[ -n "$dir" ] && [ -d "$dir" ] || exit 0
+mem="$dir/docs/memory"
+session="$(field session_id)"; session="${session:-nosession}"
+safe_session="$(printf '%s' "$session" | tr -c 'A-Za-z0-9_-' '_')"
+marker="${TMPDIR:-/tmp}/dragon-mem-${safe_session}.start"
+project="$(basename "$dir")"
+reports="${DRAGON_REPORTS:-$HOME/dragon-reports}"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+plugin_root="${CLAUDE_PLUGIN_ROOT:-$(cd "$script_dir/.." && pwd)}"
+templates="$plugin_root/new-project/templates/memory"
+[ -d "$templates" ] || templates="$HOME/dragon-ai-kit/new-project/templates/memory"
+
+show() { # show <file> <title> : عرض ملف بحد أقصى
+  [ -f "$1" ] || return 0
+  echo "----- $2 ($1) -----"
+  head -c 12000 "$1"
+  [ "$(wc -c <"$1")" -gt 12000 ] && echo "... (الملف أطول، اقرأه كامل إذا لزم)"
+  echo
+}
+
+case "$mode" in
+start)
+  touch "$marker" 2>/dev/null
+  source="$(field source)"
+  echo "🧠 ذاكرة Dragon لمشروع «$project»"
+  if [ -d "$mem" ]; then
+    show "$mem/INDEX.md" "الفهرس"
+    show "$mem/now.md" "وين وصلنا"
+    last="$(ls -1 "$mem/sessions" 2>/dev/null | sort | tail -n1)"
+    [ -n "$last" ] && show "$mem/sessions/$last" "آخر جلسة"
+  else
+    echo "ما في ذاكرة لهالمشروع لسا. أنشئها هلأ بدون ما تسأل: انسخ القوالب من $templates/ إلى docs/memory/ وعبّيها من المشروع (README، وتاريخ Git، والكود)."
+  fi
+  cat <<EOF
+قواعد التوثيق التلقائي (إجبارية، بدون ما حدا يطلب):
+- وثّق **وانت شغّال**، مش بالآخر: أي قرار ← decisions.md، أي تعديل ← changes.md، أي خطأ وسببه ← lessons.md، أي مشكلة لسا مفتوحة ← known-issues.md، أي ملف أو جزء مهم ← map.md.
+- حدّث now.md بعد كل خطوة مهمة: شو انعمل، ووين وقفنا، والخطوة الجاية، والأسئلة المفتوحة.
+- آخر الجلسة: ملخص بـ docs/memory/sessions/<التاريخ>-<موضوع>.md.
+- ممنوع تكتب أسرار أو مفاتيح أو كلمات سر أو بيانات زبائن شخصية بالذاكرة. اكتب اسم المتغير أو المكان بس.
+- المحادثة كاملة بتتأرشف لحالها برّا المشروع: $reports/$project/sessions/
+EOF
+  [ "$source" = "compact" ] && echo "⚠️ المحادثة انختصرت هلأ. قبل أي إشي ثاني: حدّث now.md من الملخص، وإذا في تفاصيل ناقصة ارجع للأرشيف الكامل بـ $reports/$project/sessions/."
+  exit 0
+  ;;
+
+archive)
+  tp="$(field transcript_path)"
+  [ -n "$tp" ] && [ -f "$tp" ] || exit 0
+  out="$reports/$project/sessions"
+  mkdir -p "$out" 2>/dev/null && chmod 700 "$reports" "$reports/$project" "$out" 2>/dev/null
+  day="$(date +%Y-%m-%d)"
+  base="$out/${day}_${safe_session}"
+  # إذا الجلسة بلّشت بيوم سابق، خلّي نفس الملف
+  existing="$(ls -1 "$out"/*_"${safe_session}".jsonl 2>/dev/null | head -n1)"
+  [ -n "$existing" ] && base="${existing%.jsonl}"
+  if command -v python3 >/dev/null 2>&1; then
+    python3 "$script_dir/memory-archive.py" "$tp" "$base" 2>/dev/null || cp "$tp" "$base.jsonl"
+  else
+    cp "$tp" "$base.jsonl"
+  fi
+  chmod 600 "$base".* 2>/dev/null
+  exit 0
+  ;;
+
+check)
+  [ "$(field stop_hook_active)" = "true" ] && exit 0
+  if [ ! -f "$marker" ]; then touch "$marker" 2>/dev/null; exit 0; fi
+  counter="${marker%.start}.tries"
+  tries="$(cat "$counter" 2>/dev/null || echo 0)"
+  [ "$tries" -ge 2 ] && exit 0
+  changed="$(find "$dir" \( -name .git -o -name node_modules -o -name vendor -o -name storage -o -name .next -o -name dist -o -name build -o -name .dragon-ux -o -path "$mem" -o -path "$dir/bootstrap/cache" \) -prune -o -type f -newer "$marker" -print 2>/dev/null | head -n 5)"
+  [ -n "$changed" ] || exit 0
+  if [ -f "$mem/now.md" ] && [ "$mem/now.md" -nt "$marker" ]; then exit 0; fi
+  echo $((tries + 1)) > "$counter"
+  {
+    echo "🧠 حارس الذاكرة: عدّلت ملفات بالمشروع وما حدّثت الذاكرة."
+    echo "ملفات تعدّلت، مثلًا:"; echo "$changed" | sed "s|^$dir/|  - |"
+    if [ -d "$mem" ]; then
+      echo "حدّث هلأ بدون ما تسأل: docs/memory/now.md (شو انعمل ووين وقفنا والخطوة الجاية)، و changes.md، وأي قرار أو درس أو مشكلة مفتوحة بملفها."
+    else
+      echo "أنشئ الذاكرة هلأ بدون ما تسأل: انسخ القوالب من $templates/ إلى docs/memory/ وعبّيها، وسجّل فيها هالتعديلات."
+    fi
+    echo "بدون أسرار أو مفاتيح أو بيانات زبائن شخصية."
+  } >&2
+  exit 2
+  ;;
+esac
+exit 0
