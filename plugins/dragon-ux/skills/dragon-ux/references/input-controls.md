@@ -1,0 +1,33 @@
+# Input-aware responsive controls
+
+Load for swipeable viewers/reels, carousels, rails, draggable controls, media interaction or changes to input behavior. Layout width and input capability are independent: phones may use keyboards, laptops may have touch, and hybrid devices can switch input mid-task. Prefer native scrolling/controls before custom gesture code. These are behavioral defaults; canonical keyboard, target, gesture and cancellation criteria stay in [accessibility interaction](accessibility-interaction.md).
+
+### MOB-05 — Specify equivalent controls by input
+
+Trigger: Creating or modifying a gesture-capable, media or navigation component.
+
+Rule: Define a compact task/input matrix: touch swipe/tap, mouse buttons/wheel, trackpad pan, keyboard, and stylus/assistive operation where relevant. Preserve the same item/state/action semantics across inputs and widths; never infer touch support solely from a breakpoint or user-agent string. Use pointer/hover capability queries for optional affordances, not to remove essential controls. Provide visible named single-tap/click controls and keyboard access alongside meaningful gestures. Hover, long-press, path-based swipe, pinch or dragging must not be the only route to an essential action unless an applicable criterion exception is established.
+
+Example: For the requested horizontal mobile reels viewer, swipe left/right changes items, tapping Previous/Next does the same, and desktop buttons and an intentionally scoped wheel path remain available. A vertical feed may instead keep vertical native scrolling: horizontal swiping is not a rule for every reels page. A horizontal product rail supports touch/trackpad pan with discoverable buttons. Reorder and map zoom have non-drag/non-pinch alternatives; a desktop hover tooltip is also available through appropriate focus/tap behavior.
+
+Verification: Record expected controls, axis and first/last-item behavior for each input and locale. Exercise touch, buttons, keyboard and wheel/trackpad paths when available; confirm identical logical selection, labels, boundaries and recoverable loading/error/empty states. Test hybrid switching and resize/orientation without resetting selection. A mobile screenshot or desktop mouse drag does not prove touch support. Explicitly name untested hardware and assistive combinations.
+
+Sources: [Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events), [carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/), [pointer gestures](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html), [drag alternatives](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
+
+### MOB-06 — Arbitrate gestures without breaking native interaction
+
+Trigger: Swipe/drag/wheel handling or a responsive scroll surface.
+
+Rule: For a native rail, start with local overflow and CSS scroll snapping where useful; do not require a custom gesture library. Custom gestures need deliberate axis/distance intent, cancellation and a bounded ownership region. Preserve page scrolling on the orthogonal axis, browser edge navigation, pinch zoom, text selection and nested controls. Set touch-action on the actual component before interaction; avoid global touch-action:none and blanket preventDefault. A custom horizontal swipe surface may allow pan-y and pinch-zoom while handling horizontal intent; a native horizontal scroller normally keeps native panning. Handle pointercancel/lost capture, multi-touch, interrupted gestures, resize and unmount; abort safely without accidental activation. Commit actions on a completed gesture with appropriate cancellation, not initial pointerdown. Keep touch thresholds as tested project choices, not accessibility constants.
+
+Rule: Wheel/trackpad input remains scoped to the appropriate surface and declared interaction. Normalize deltaMode, avoid repeated multi-item jumps from one gesture, respect nested scrolling and release at boundaries where page scrolling should continue. Do not hijack document scrolling or Ctrl+wheel/pinch zoom. Keep horizontal/vertical intent distinct; no global wheel listener that changes a reel while the user scrolls another section. Prevent post-drag click activation only when necessary and scoped; ordinary taps still work. Define logical next/previous and visible arrow behavior in RTL rather than blindly inverting every event. Use state/focus rules and reduced/static transitions from existing motion guidance.
+
+Example: A diagonal drag in a horizontal viewer leaves vertical page movement available; a cancelled/short gesture changes no item. A drag starting on a video seek bar belongs to that control. At the last item, Next is disabled or an explicit end state appears; wrapping must be intentional. Swipe advances one item, keeps the viewer stable and exposes its new position without moving keyboard focus unexpectedly. Media viewers pause inactive/offscreen playback, retain controls/captions, avoid surprise audio and bound preloading rather than downloading every video.
+
+Verification: Test actual touch sequences, taps versus drags, short/diagonal/cancelled gestures, multi-touch, child controls, long content, browser/page scroll, boundary behavior, rapid repetition, keyboard focus, reduced motion, RTL and state retention across inputs. Use browser touch emulation for bounded evidence, and real devices for edge navigation, inertia, native media and physical gestures when available. Synthetic dispatched pointer events only exercise handlers; they do not prove native gesture arbitration, pinch or browser navigation. Record native versus emulated versus dispatched evidence separately; no full phone-compatibility claim from one browser.
+
+Sources: [touch-action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action), [Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events), [CSS scroll snapping](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap), [pointer cancellation](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html), [motion lifecycle](motion.md).
+
+## Workflow integration
+
+For design/remake and responsive/mobile-audit, inspect the actual component's handlers/native behavior and apply only the relevant input matrix. Audit modes report; requested fixes permit scoped implementation. Output actual control mappings, axis/boundaries, affected state and evidence-based findings, plus verification limits. Missing touch/browser tools means source risks and a concrete manual sequence, never a touch pass. No new command, global event handler, mandatory library or unrelated control redesign is required.

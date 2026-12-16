@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "patterns": [
+    {
+      "id": "operations-table",
+      "job": "Compare many records",
+      "composition": "Aligned columns for decision attributes; local filters; row/detail continuity",
+      "useFor": "Enterprise invoice or operations list",
+      "avoid": "Do not replace the table with decorative cards without a comparison reason",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "catalog-grid",
+      "job": "Browse visual products",
+      "composition": "Consistent image/name/price/stock roles; useful facets and stable paging",
+      "useFor": "Public commerce catalog",
+      "avoid": "Do not hide active filters on narrow screens",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "detail-workbench",
+      "job": "Inspect and act on one object",
+      "composition": "Identity and current status; related facts; contextual actions; history",
+      "useFor": "Record detail and support case",
+      "avoid": "Keep consequential action review separate from exploratory browsing",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "transaction-review",
+      "job": "Commit a consequential change",
+      "composition": "Recipient/object, amount/units, correction and explicit commitment; stable outcome/receipt",
+      "useFor": "Payment or deletion review",
+      "avoid": "Unknown is not failed; do not encourage a new duplicate intent",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "guided-form",
+      "job": "Complete structured input",
+      "composition": "Grouped fields in task order, helper text before need, field errors and correction",
+      "useFor": "Service registration or application",
+      "avoid": "Do not split interdependent inputs into needless wizard steps",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "search-workspace",
+      "job": "Find within a large corpus",
+      "composition": "Search context, meaningful facets, result excerpts, recoverable position",
+      "useFor": "Knowledge and marketplace search",
+      "avoid": "Differentiate no matches from network failures",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "editorial-feature",
+      "job": "Read a narrative",
+      "composition": "Strong lead, coherent article measure, supporting media and related content after reading",
+      "useFor": "Journal, portfolio case study",
+      "avoid": "Do not apply application-dashboard density to long-form reading",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "pricing-comparison",
+      "job": "Understand a recurring commitment",
+      "composition": "Aligned limits and total/period, plan differences, cancellation/trial facts",
+      "useFor": "Subscription plan selection",
+      "avoid": "Do not hide renewals behind marketing copy",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "dashboard-action",
+      "job": "Monitor and decide",
+      "composition": "Primary decision metric, comparable context and actionable queue; sources/freshness",
+      "useFor": "Operational dashboard",
+      "avoid": "Avoid a wall of KPI tiles disconnected from actions",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "settings-groups",
+      "job": "Change preferences safely",
+      "composition": "Grouped preference sections, clear save/autosave status and reset boundaries",
+      "useFor": "Account/application settings",
+      "avoid": "Do not treat every switch as a submit or silently lose input",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "learning-exercise",
+      "job": "Complete a learning task",
+      "composition": "One clear instruction, accessible choices, hint, feedback and retry",
+      "useFor": "Learning and onboarding",
+      "avoid": "Do not substitute celebratory styling for useful feedback",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "onboarding-progress",
+      "job": "Reach first useful outcome",
+      "composition": "Minimum useful setup, resumable steps, visible optionality and outcome",
+      "useFor": "New user setup",
+      "avoid": "Do not request all future account details before first value",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "canvas-inspector",
+      "job": "Manipulate a spatial artifact",
+      "composition": "Stable canvas/tool layers, visible selection, inspector and keyboard alternative",
+      "useFor": "Editor and creative tools",
+      "avoid": "Do not make drag the only route to an action",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "timeline-recovery",
+      "job": "Understand changing state",
+      "composition": "Ordered dated events, pending/confirmed distinction and next safe action",
+      "useFor": "Payment tracking and incident history",
+      "avoid": "Do not overwrite history with a vague final toast",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "empty-recovery",
+      "job": "Understand missing content",
+      "composition": "Distinguish first use/no matches/no permission/error and offer the appropriate next step",
+      "useFor": "All data views",
+      "avoid": "Do not invent sample production content or clear the user query",
+      "authority": "authored task recipe; adapt to evidence"
+    },
+    {
+      "id": "mobile-disclosure",
+      "job": "Use secondary controls on a narrow screen",
+      "composition": "Named trigger, current applied state, dismiss/apply contract and focus return",
+      "useFor": "Filters and inspectors",
+      "avoid": "Changing CSS breakpoint must not lose state or modal semantics",
+      "authority": "authored task recipe; adapt to evidence"
+    }
+  ]
+}

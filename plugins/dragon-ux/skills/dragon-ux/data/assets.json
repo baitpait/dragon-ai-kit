@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "scope": "Curated source metadata, no bundled artwork or blanket rights clearance. English lexical discovery only; agent evaluates context.",
+  "providers": [
+    {
+      "id": "lucide",
+      "kind": "icons",
+      "license": "ISC",
+      "visualLanguage": "neutral outline",
+      "tags": [
+        "general",
+        "dashboard",
+        "commerce"
+      ],
+      "licenseUrl": "https://lucide.dev/license",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Consistent strokes; preserve ISC notice; not a brand-logo source"
+    },
+    {
+      "id": "phosphor",
+      "kind": "icons",
+      "license": "MIT",
+      "visualLanguage": "multiple weights rounded duotone",
+      "tags": [
+        "learning",
+        "consumer",
+        "expressive"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/phosphor-icons/core/main/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Choose a coherent weight; duotone is not an accessibility state by itself"
+    },
+    {
+      "id": "tabler",
+      "kind": "icons",
+      "license": "MIT",
+      "visualLanguage": "precise outline filled",
+      "tags": [
+        "enterprise",
+        "ERP",
+        "technical"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/tabler/tabler-icons/main/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Broad functional coverage; Tabler illustration products have separate terms"
+    },
+    {
+      "id": "heroicons",
+      "kind": "icons",
+      "license": "MIT",
+      "visualLanguage": "outline solid compact",
+      "tags": [
+        "general",
+        "commerce"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/master/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Small coherent family; no Tailwind dependency required for SVG"
+    },
+    {
+      "id": "bootstrap",
+      "kind": "icons",
+      "license": "MIT",
+      "visualLanguage": "outline filled familiar",
+      "tags": [
+        "enterprise",
+        "general"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/twbs/icons/main/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "SVG works without Bootstrap CSS or icon font"
+    },
+    {
+      "id": "fluent",
+      "kind": "icons",
+      "license": "MIT",
+      "visualLanguage": "regular filled multiple sizes",
+      "tags": [
+        "enterprise",
+        "productivity"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Use the intended optical size and consistent variant"
+    },
+    {
+      "id": "healthicons",
+      "kind": "specialized-icons",
+      "license": "CC0-1.0",
+      "visualLanguage": "clinical outline filled",
+      "tags": [
+        "healthcare",
+        "medical"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/resolvetosavelives/healthicons/main/LICENSE",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Icon assets CC0; website code MIT; validate clinical meaning with labels"
+    },
+    {
+      "id": "game-icons",
+      "kind": "specialized-icons",
+      "license": "CC-BY-3.0",
+      "visualLanguage": "game silhouettes",
+      "tags": [
+        "gaming",
+        "fantasy"
+      ],
+      "licenseUrl": "https://game-icons.net/about.html",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Credit individual authors and indicate modifications; not a general navigation default"
+    },
+    {
+      "id": "openmoji",
+      "kind": "illustration-icons",
+      "license": "CC-BY-SA-4.0",
+      "visualLanguage": "colorful consistent emoji artwork",
+      "tags": [
+        "learning",
+        "children",
+        "expressive"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/LICENSE.txt",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Attribution and adaptation share-alike obligations; do not silently substitute OS emoji"
+    },
+    {
+      "id": "simple-icons",
+      "kind": "brand-icons",
+      "license": "project CC0; individual rights vary",
+      "visualLanguage": "brand silhouettes",
+      "tags": [
+        "brand",
+        "social",
+        "services"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/DISCLAIMER.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Verify exact current icon availability, asset license and official brand guidelines; trademark rights not cleared",
+      "brands": [
+        "whatsapp",
+        "instagram",
+        "facebook"
+      ]
+    },
+    {
+      "id": "iconify",
+      "kind": "aggregator",
+      "license": "per collection and asset",
+      "visualLanguage": "many collections",
+      "tags": [
+        "discovery",
+        "icons",
+        "specialized"
+      ],
+      "licenseUrl": "https://iconify.design/docs/icons/icon-set-basics.html",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Select one collection/needed glyphs; collection license is separate from runtime license; no full catalog dependency"
+    },
+    {
+      "id": "unsplash",
+      "kind": "stock",
+      "license": "custom Unsplash License",
+      "visualLanguage": "photography",
+      "tags": [
+        "editorial",
+        "commerce",
+        "travel",
+        "lifestyle"
+      ],
+      "licenseUrl": "https://unsplash.com/license",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected responsive image or terms-compliant API; no mandatory SDK",
+      "caveat": "Free-use stock, not open source; API hotlinking/credit/download tracking differ from manual downloads"
+    },
+    {
+      "id": "pexels",
+      "kind": "stock",
+      "license": "custom Pexels License",
+      "visualLanguage": "photography video",
+      "tags": [
+        "editorial",
+        "commerce",
+        "lifestyle"
+      ],
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected responsive image or terms-compliant API; no mandatory SDK",
+      "caveat": "No implied endorsement; API link/credit guidance separate; verify actual asset and people/property context"
+    },
+    {
+      "id": "undraw",
+      "kind": "illustrations",
+      "license": "custom unDraw License",
+      "visualLanguage": "flat SVG scenes",
+      "tags": [
+        "onboarding",
+        "explanatory"
+      ],
+      "licenseUrl": "https://undraw.co/license",
+      "verified": "2026-11-16",
+      "verification": "Primary license or provider documentation opened; exact selected asset/version must be rechecked",
+      "delivery": "Selected SVG/local asset or explicit framework imports where supported",
+      "caveat": "Manual end-project candidate only; license restricts integrations, redistribution and ML; not an open-source library"
+    },
+    {
+      "id": "inter",
+      "kind": "fonts",
+      "name": "Inter",
+      "license": "OFL-1.1",
+      "visualLanguage": "neutral interface Latin",
+      "tags": [
+        "neutral",
+        "interface",
+        "Latin"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "sourcesans3",
+      "kind": "fonts",
+      "name": "Source Sans 3",
+      "license": "OFL-1.1",
+      "visualLanguage": "humanist reading Latin",
+      "tags": [
+        "humanist",
+        "reading",
+        "Latin"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "fraunces",
+      "kind": "fonts",
+      "name": "Fraunces",
+      "license": "OFL-1.1",
+      "visualLanguage": "expressive editorial display Latin",
+      "tags": [
+        "expressive",
+        "editorial",
+        "display",
+        "Latin"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "notosansarabic",
+      "kind": "fonts",
+      "name": "Noto Sans Arabic",
+      "license": "OFL-1.1",
+      "visualLanguage": "Arabic neutral interface",
+      "tags": [
+        "Arabic",
+        "neutral",
+        "interface"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "notonaskharabic",
+      "kind": "fonts",
+      "name": "Noto Naskh Arabic",
+      "license": "OFL-1.1",
+      "visualLanguage": "Arabic reading traditional",
+      "tags": [
+        "Arabic",
+        "reading",
+        "traditional"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "ibmplexsansarabic",
+      "kind": "fonts",
+      "name": "IBM Plex Sans Arabic",
+      "license": "OFL-1.1",
+      "visualLanguage": "Arabic enterprise technical",
+      "tags": [
+        "Arabic",
+        "enterprise",
+        "technical"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "tajawal",
+      "kind": "fonts",
+      "name": "Tajawal",
+      "license": "OFL-1.1",
+      "visualLanguage": "Arabic contemporary bilingual",
+      "tags": [
+        "Arabic",
+        "contemporary",
+        "bilingual"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "cairo",
+      "kind": "fonts",
+      "name": "Cairo",
+      "license": "OFL-1.1",
+      "visualLanguage": "Arabic contemporary display bilingual",
+      "tags": [
+        "Arabic",
+        "contemporary",
+        "display",
+        "bilingual"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Exact family OFL file opened; verify selected files, glyphs, weights and axes at use",
+      "delivery": "System alternative, selected self-hosted font or deliberate Google Fonts/installed framework pipeline",
+      "caveat": "Preserve notices and reserved-name conditions; compare actual Arabic/Latin rendering and fallback; no automatic font replacement"
+    },
+    {
+      "id": "motion",
+      "kind": "animation-engine",
+      "license": "MIT",
+      "visualLanguage": "React JS Vue layout gesture orchestration",
+      "tags": [
+        "React",
+        "JS",
+        "Vue",
+        "layout",
+        "gesture",
+        "orchestration"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/motiondivision/motion/main/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Use installed-version APIs and reduced-motion handling; core license does not cover every paid extension"
+    },
+    {
+      "id": "animejs",
+      "kind": "animation-engine",
+      "license": "MIT",
+      "visualLanguage": "vanilla JS SVG timeline orchestration",
+      "tags": [
+        "vanilla",
+        "JS",
+        "SVG",
+        "timeline",
+        "orchestration"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/juliangarnier/anime/master/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Inspect current version and lifecycle cleanup; use CSS for trivial effects"
+    },
+    {
+      "id": "gsap",
+      "kind": "animation-engine",
+      "license": "custom GSAP Software License",
+      "visualLanguage": "complex timeline SVG scroll orchestration",
+      "tags": [
+        "complex",
+        "timeline",
+        "SVG",
+        "scroll",
+        "orchestration"
+      ],
+      "licenseUrl": "https://gsap.com/community/standard-license/",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Free permitted commercial use is not blanket open-source licensing; review competitive-product restrictions"
+    },
+    {
+      "id": "lottie-web",
+      "kind": "animation-engine",
+      "license": "MIT runtime; animation assets separate",
+      "visualLanguage": "authored illustration explanation animation",
+      "tags": [
+        "authored",
+        "illustration",
+        "explanation",
+        "animation"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/airbnb/lottie-web/master/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "License each animation asset separately; static alternative, pause and rendering cost required"
+    },
+    {
+      "id": "magic-ui",
+      "kind": "animated-components",
+      "license": "MIT selected repository; Pro separate",
+      "visualLanguage": "React Tailwind marketing showcase components",
+      "tags": [
+        "React",
+        "Tailwind",
+        "marketing",
+        "showcase",
+        "components"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/magicuidesign/magicui/main/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Review per-component dependencies/semantics and reduced mode; paid Pro products are not covered by this repository license"
+    },
+    {
+      "id": "react-bits",
+      "kind": "animated-components",
+      "license": "MIT + Commons Clause restrictions",
+      "visualLanguage": "React expressive background text effects",
+      "tags": [
+        "React",
+        "expressive",
+        "background",
+        "text",
+        "effects"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/main/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Restricted redistribution of components/tools/exports; not plain MIT or a freely redistributable template collection"
+    },
+    {
+      "id": "animate-ui",
+      "kind": "animated-components",
+      "license": "MIT + Commons Clause restrictions",
+      "visualLanguage": "animated interactive primitives React Vue",
+      "tags": [
+        "animated",
+        "interactive",
+        "primitives",
+        "React",
+        "Vue"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/animate-ui/animate-ui/main/LICENSE.md",
+      "verified": "2026-11-16",
+      "verification": "Primary license/terms opened; exact selected source and transitive dependencies require recheck",
+      "delivery": "Only selected code/assets for a justified task; no bundled third-party implementation in this skill",
+      "caveat": "Restricted component redistribution; verify exact framework implementation, dependencies, license and accessibility"
+    },
+    {
+      "id": "notosans",
+      "name": "Noto Sans",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Latin Greek Cyrillic",
+      "tags": [
+        "Latin",
+        "Greek",
+        "Cyrillic"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosanshebrew",
+      "name": "Noto Sans Hebrew",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Hebrew RTL",
+      "tags": [
+        "Hebrew",
+        "RTL"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanshebrew/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosansdevanagari",
+      "name": "Noto Sans Devanagari",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Devanagari Hindi Marathi",
+      "tags": [
+        "Devanagari",
+        "Hindi",
+        "Marathi"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosansbengali",
+      "name": "Noto Sans Bengali",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Bengali Bangla",
+      "tags": [
+        "Bengali",
+        "Bangla"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosansthai",
+      "name": "Noto Sans Thai",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Thai",
+      "tags": [
+        "Thai"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansthai/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosansjp",
+      "name": "Noto Sans JP",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Japanese CJK",
+      "tags": [
+        "Japanese",
+        "CJK"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosanssc",
+      "name": "Noto Sans SC",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Chinese Simplified CJK",
+      "tags": [
+        "Chinese",
+        "Simplified",
+        "CJK"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "notosanskr",
+      "name": "Noto Sans KR",
+      "kind": "fonts",
+      "license": "OFL-1.1",
+      "visualLanguage": "Korean CJK",
+      "tags": [
+        "Korean",
+        "CJK"
+      ],
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/OFL.txt",
+      "verified": "2026-11-16",
+      "verification": "Family license opened; actual selected glyph coverage, shaping, region, weights and files require checking",
+      "delivery": "Selected script-appropriate local/Google Fonts/framework delivery, not all Noto families",
+      "caveat": "Candidate, not universal language coverage; preserve notices and use locale-appropriate fallback. Discover outside catalog when needed."
+    },
+    {
+      "id": "open-doodles",
+      "name": "Open Doodles",
+      "kind": "illustrations",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://www.opendoodles.com/about",
+      "visualLanguage": "scene-based illustration",
+      "tags": [
+        "illustration",
+        "people",
+        "scene",
+        "onboarding"
+      ],
+      "verified": "2026-11-18",
+      "verification": "First-party terms/page opened; exact asset and intended use require checking",
+      "delivery": "Selected permitted SVG plus sanitizer, semantic recolor, provenance and reusable component",
+      "caveat": "Verify selected official SVG and author; original family can be edited under stated CC0 terms"
+    },
+    {
+      "id": "open-peeps",
+      "name": "Open Peeps",
+      "kind": "illustrations",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://www.openpeeps.com/",
+      "visualLanguage": "scene-based illustration",
+      "tags": [
+        "illustration",
+        "people",
+        "scene",
+        "onboarding"
+      ],
+      "verified": "2026-11-18",
+      "verification": "First-party terms/page opened; exact asset and intended use require checking",
+      "delivery": "Selected permitted SVG plus sanitizer, semantic recolor, provenance and reusable component",
+      "caveat": "First-party library states CC0; inspect actual downloaded asset and any download-service terms"
+    },
+    {
+      "id": "humaaans",
+      "name": "Humaaans",
+      "kind": "illustrations",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://www.humaaans.com/",
+      "visualLanguage": "scene-based illustration",
+      "tags": [
+        "illustration",
+        "people",
+        "scene",
+        "onboarding"
+      ],
+      "verified": "2026-11-18",
+      "verification": "First-party terms/page opened; exact asset and intended use require checking",
+      "delivery": "Selected permitted SVG plus sanitizer, semantic recolor, provenance and reusable component",
+      "caveat": "First-party CC0 statement; verify selected file and avoid mixing incompatible art families"
+    },
+    {
+      "id": "storyset",
+      "name": "Storyset",
+      "kind": "illustrations",
+      "license": "custom terms; per-asset attribution/account review",
+      "licenseUrl": "https://storyset.com/terms",
+      "visualLanguage": "scene-based illustration",
+      "tags": [
+        "illustration",
+        "people",
+        "scene",
+        "onboarding"
+      ],
+      "verified": "2026-11-18",
+      "verification": "First-party terms/page opened; exact asset and intended use require checking",
+      "delivery": "Selected permitted SVG plus sanitizer, semantic recolor, provenance and reusable component",
+      "caveat": "Terms retrieved; no asset-specific rights cleared. Attribution and redistribution must be verified before use"
+    }
+  ],
+  "brandGuidance": {
+    "verified": "2026-11-16",
+    "availability": "Three exact Simple Icons SVG endpoints returned HTTP 200; no artwork bundled",
+    "officialGuidanceStatus": "Meta pages blocked/login-gated/throttled; verify current guidelines before reuse",
+    "fallback": "Visible service name and correct real destination; no generic substitute logo",
+    "officialSources": [
+      "https://www.facebook.com/brand/resources/whatsapp/whatsapp-brand/",
+      "https://www.facebook.com/brand/resources/instagram/instagram-brand/",
+      "https://www.facebook.com/brand/resources/facebook/logo/"
+    ]
+  }
+}

@@ -32,7 +32,7 @@ Dragon is an open playbook for teams that build software with AI coding agents (
 | You are doing | Dragon's path |
 | --- | --- |
 | **A new project from scratch** | Idea → spec → stack choice (weighted table) → architecture & threat model → secure foundation on staging → features in small slices → hardening → quiet launch |
-| **A check of an existing project** | A full check across **16 areas** (code, security, auth, permissions, tenant isolation, database, secrets, dependencies, money, queues and integrations, AI/MCP, performance, UI and Arabic, tests, operations, mobile) with a coverage table, plus AI/Gemini and agent/MCP checks when detected, merged into one findings log |
+| **A check of an existing project** | A full check across **17 areas** (code, security, auth, permissions, tenant isolation, database, secrets, dependencies, money, queues and integrations, AI/MCP, performance, UI and Arabic, tests, operations, mobile, inputs and messages) with a coverage table, plus AI/Gemini and agent/MCP checks when detected, merged into one findings log |
 | **Fixing after a check** | Reds first, one item at a time, failing test first, on a separate branch, then a targeted re-check |
 | **A feature, a bug, or maintenance** | The matching prompt, with agent/MCP tests when the change touches them |
 | **QA before a release or handover** | `/dragon:qa`: manual checklist per screen, device and browser matrix, regression suite, client UAT with sign-off, bug lifecycle |
@@ -45,7 +45,7 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | # | The problem | What it looks like | How Dragon solves it |
 | --- | --- | --- | --- |
 | 1 | **The code becomes the spec** | Basic business rules ("can a customer top up after expiry?") surface months later in a check | Spec before code ([`new-project/`](new-project)), open questions logged in `owner-decisions.md` |
-| 2 | **Security added at the end** | File uploads that can run code on the server; secrets in logs | Secure foundation before any feature (stage 3), 16-area checks, `/dragon:review` on every change |
+| 2 | **Security added at the end** | File uploads that can run code on the server; secrets in logs | Secure foundation before any feature (stage 3), 17-area checks, `/dragon:review` on every change |
 | 3 | **Money rules nobody wrote down** | Double click = double charge; negative balances; holds never released | "Invariants" section in the spec, mandatory money scenarios and tests |
 | 4 | **Permissions checked only in the UI** | A read-only user can change bank details through a direct request | Role × action table; one test per cell |
 | 5 | **Customers not isolated** | One customer sees or writes another customer's data | Isolation in the foundation; a test that walks every route |
@@ -56,13 +56,14 @@ AI coding agents write code fast, but speed is not the same as quality. An analy
 | 10 | **Many tests, weak tests** | Thousands of tests that don't catch real bugs | Tests from the spec by a separate agent, mutation testing on money and permissions |
 | 11 | **Huge changes nobody can review** | One prompt, 3,000 changed lines | Small slices, Definition of Done, `/dragon:review` with five reviewers |
 | 12 | **The agent grades its own work** | "Done ✅" with no proof | A separate reviewer with a clean context, then a human; "prove, don't claim" |
-| 13 | **Checks that miss half the picture** | A check that only looks at one area | 16-area coverage table; an empty area means the check is not done |
+| 13 | **Checks that miss half the picture** | A check that only looks at one area | 17-area coverage table; an empty area means the check is not done |
 | 13b | **A live leak found at the end of a long check** | Customer data exposed for hours while the check keeps running | Emergency mode: on a live site, an unauthenticated leak stops the check, alerts the owner, proposes a quick mitigation and a log check for exploitation |
 | 13c | **Findings nobody can act on** | "There is an IDOR somewhere in orders" | A 16-section dossier per finding, written at discovery and updated by every fix and retest |
 | 14 | **Noisy reports** | 300 "red scenarios", 30 real bugs | Confirmed bugs counted separately, evidence levels ✔️ 📖 ❔, one findings log |
 | 15 | **AI features that leak or cost too much** | Prompt injection, one customer suspends a shared API key, surprise bills | [`ai-kits/`](ai-kits): MCP and agent security, Gemini in production |
 | 16 | **Arabic interfaces that break** | Mixed text in the wrong order; inputs reject ٠١٢٣ | `arabic-rtl-ui` skill and QA checks |
 | 17 | **Nobody tests like a user** | Works on Chrome, broken on iPhone Safari | `/dragon:qa`: manual checklist, device matrix, regression suite, client UAT |
+| 17b | **Messages that lie or say nothing** | A failed booking shows "Success"; one error wipes the whole form; a payment timeout looks like a failure and the customer pays twice | `/dragon:inputs`: an input map with scenarios per field (Palestinian phones, Arabic digits, Arabic search, double submit, files, IDs in URLs) and a messages map for every action; [Dragon UX](plugins/dragon-ux) for the full UI review |
 | 18 | **Security knowledge goes stale** | New framework CVEs every month | An update agent that opens a reviewed pull request every week |
 
 ## The full loop
@@ -78,6 +79,8 @@ From the idea to production and back: every release is reviewed, checked after d
 | Starting anything | `/dragon:start` |
 | Before deploying any change | `/dragon:review` |
 | Before a release or a client handover | `/dragon:qa` |
+| Forms, inputs and messages | `/dragon:inputs` |
+| UI and UX review or redesign | `/dragon-ux:audit`, `/dragon-ux:flow-audit`, `/dragon-ux:redesign` ([Dragon UX](plugins/dragon-ux)) |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
 | Hand the check to a developer | `/dragon:dev-handover` |
@@ -106,12 +109,13 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | Folder | Contents |
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
-| [`skills/`](skills) | 12 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
+| [`skills/`](skills) | 13 skills: `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `inputs-messages`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
 | [`commands/`](commands) | 29 plugin commands: `/dragon:start`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
 | [`ai-kits/gemini/`](ai-kits/gemini) | Gemini API in production: keys, spend caps, model deprecations, images and video, user prompts on a shared key |
+| [`plugins/dragon-ux/`](plugins/dragon-ux) | **Dragon UX**, a second plugin: UI and UX design and review (states, messages, forms, accessibility, mobile, RTL, design systems, flows, SEO, GEO) |
 | [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders) and a tests guard |
 | [`prompts/`](prompts) | Copy-paste prompts 00–24 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
 
@@ -122,6 +126,7 @@ AI agents have wiped real databases, including at well-known companies, and we h
 ```
 /plugin marketplace add baitpait/dragon-ai-kit
 /plugin install dragon@baitpait
+/plugin install dragon-ux@baitpait   # optional: UI and UX design and review
 ```
 
 Restart Claude Code, open your project, and run:
@@ -147,7 +152,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 - **Prove, don't claim.** Show test and command output.
 - **One findings log, one file per finding.** Stable IDs and evidence levels (✔️ run / 📖 read / ❔ depends on server values). Every serious finding gets its own dossier the moment it is found: where, how it was found, the code path, steps to reproduce, impact, root cause, similar places, quick mitigation, remediation plan, acceptance test and history ([template](new-project/templates/FINDING-template.md)), so any agent or developer can pick it up.
 - **Databases are locked, not trusted.** See [Database safety](#database-safety).
-- **Full coverage.** Every full check fills a 16-area coverage table; an empty area means the check is not done.
+- **Full coverage.** Every full check fills a 17-area coverage table; an empty area means the check is not done.
 - **Safe by default.** Checks are read-only, attack tests run only on local or staging, secrets are never printed, nothing is pushed without a request, and reports live outside the project and outside this repo.
 
 ---
@@ -167,7 +172,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ### 2. الأمان بينضاف بالآخر
 **المشكلة:** الكل بيبني الميزات أول، وبيفكر بالأمان قبل الإطلاق بيوم.
 **مثال:** رفع صورة بيسمح برفع ملف بيشتغل على السيرفر، أو كلمات سر بتطلع بالسجلات.
-**الحل:** «الأساس الآمن» قبل أي ميزة: الدخول والصلاحيات والعزل والنسخ الاحتياطي. وفحص 16 مجال قبل الإطلاق، و `/dragon:review` قبل كل نشر.
+**الحل:** «الأساس الآمن» قبل أي ميزة: الدخول والصلاحيات والعزل والنسخ الاحتياطي. وفحص 17 مجال قبل الإطلاق، و `/dragon:review` قبل كل نشر.
 
 ### 3. قواعد المصاري مش مكتوبة
 **المشكلة:** المصاري أكثر مكان بتضر فيه الأخطاء، وأقل مكان بينكتبله اختبارات.
@@ -215,7 +220,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 
 ### 13. فحص بيشوف نص الصورة
 **المشكلة:** الفحص بيركّز على مجال واحد وبينسى الباقي.
-**الحل:** جدول تغطية لـ 16 مجال بأول كل تقرير. **أي مجال فاضي = الفحص مش كامل.**
+**الحل:** جدول تغطية لـ 17 مجال بأول كل تقرير. **أي مجال فاضي = الفحص مش كامل.**
 
 ### 13b. مشكلة مكتوبة بس ما حدا بيقدر يصلّحها
 **المشكلة:** «في ثغرة بالطلبات» بدون مكان ولا طريقة إعادة، فالمبرمج بيضيّع ساعات بالتدوير.
@@ -237,6 +242,10 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 **المشكلة:** النظام شغّال على Chrome، وخربان على آيفون.
 **الحل:** `/dragon:qa`: فحص يدوي لكل شاشة، وجدول أجهزة ومتصفحات، واختبارات رجوع قبل كل إصدار، وتجربة الزبون مع توقيعه.
 
+### 17b. رسائل بتكذب أو ساكتة
+**المشكلة:** حجز فاشل بيطلع «تم بنجاح». خطأ واحد بيمسح النموذج كله. الدفع بيتأخر فالزبون بيفكّره فشل وبيدفع مرة ثانية. والبحث عن «احمد» ما بيلاقي «أحمد».
+**الحل:** `/dragon:inputs`: خريطة لكل خانة مع سيناريوهاتها (الهاتف الفلسطيني، والأرقام العربية، والبحث بالعربي، والضغط مرتين، والملفات، والأرقام بالروابط)، وخريطة رسائل لكل عملية. وإضافة [Dragon UX](plugins/dragon-ux) لفحص الواجهة وتجربة المستخدم كاملة.
+
 ### 18. معلومات الأمان بتصير قديمة
 **المشكلة:** كل شهر بتطلع ثغرات جديدة بالأطر والمكتبات.
 **الحل:** وكيل تحديث بيدوّر كل أسبوع بالمصادر الرسمية، وبيحدّث الفحوصات، وبيفتح طلب تعديل بيراجعه إنسان.
@@ -248,6 +257,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 ```
 /plugin marketplace add baitpait/dragon-ai-kit
 /plugin install dragon@baitpait
+/plugin install dragon-ux@baitpait   # اختياري: تصميم وفحص الواجهة وتجربة المستخدم
 ```
 
 سكّر Claude Code وافتحه، وبعدين بأي مشروع اكتب: `/dragon:start`
@@ -275,7 +285,9 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | بداية أي شغل | `/dragon:start` |
 | قبل نشر أي تعديل | `/dragon:review` |
 | قبل إصدار أو تسليم لزبون | `/dragon:qa` |
-| قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (16 مجال) |
+| النماذج والخانات والرسائل | `/dragon:inputs` |
+| فحص الواجهة أو إعادة تصميمها | `/dragon-ux:audit` و `/dragon-ux:flow-audit` و `/dragon-ux:redesign` |
+| قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (17 مجال) |
 | مشروع جديد | `/dragon:new-project` |
 | تسليم الفحص للمبرمج | `/dragon:dev-handover` |
 | تجهيز إصدار | `/dragon:release` |

@@ -1,0 +1,10 @@
+{
+  "type": "commonjs",
+  "private": true,
+  "versions": {
+    "saxes": "6.0.0",
+    "xmlchars": "2.2.0"
+  },
+  "modifications": "Saxes require paths point to vendored xmlchars; sourcemap comment removed",
+  "source": "https://github.com/lddubeau/saxes/tree/v6.0.0"
+}

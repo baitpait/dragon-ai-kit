@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "data_version": "0.7.1-compiled-1",
+  "reviewed": "2026-11-18",
+  "database_sha256": "f9e0f3b9edd1c08c003d67ba9d69f6b5f547d6c0b9f5335f0a257d6ad4de8713",
+  "records": 263,
+  "legacy_rules": 78,
+  "book_rules": 27,
+  "article_rules": 4,
+  "components": 69,
+  "detailed_components": 8,
+  "systems": 29,
+  "semantic_duplicates_merged": 1,
+  "sources": [
+    {
+      "id": "PROJECT",
+      "title": "Original Dragon UX instructions and authored compiler heuristics",
+      "status": "authored",
+      "reviewScope": null,
+      "rule_count": 159
+    },
+    {
+      "id": "WCAG",
+      "title": "WCAG 2.2",
+      "status": "opened",
+      "reviewScope": null,
+      "rule_count": 10
+    },
+    {
+      "id": "APG",
+      "title": "WAI-ARIA Authoring Practices",
+      "status": "opened",
+      "reviewScope": null,
+      "rule_count": 0
+    },
+    {
+      "id": "BOOK-01",
+      "title": "100 MORE Things Every Designer Needs to Know About People",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-02",
+      "title": "100 Things Every Designer Needs to Know About People",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 2
+    },
+    {
+      "id": "BOOK-03",
+      "title": "Design Elements, Color Fundamentals",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-04",
+      "title": "Design is storytelling",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 2
+    },
+    {
+      "id": "BOOK-05",
+      "title": "Design School: Layout",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-06",
+      "title": "Fundamentals of creating a great UI-UX- final",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-07",
+      "title": "Layout Essentials",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-08",
+      "title": "Making and Breaking the Grid: A Graphic Design Layout Workshop, 2nd Edition - PDFDrive.com",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-09",
+      "title": "The Design of Everyday Things: Revised and Expanded Edition",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "BOOK-10",
+      "title": "UI & UX Micro-Tips",
+      "status": "extracted",
+      "reviewScope": "Text extracted throughout; selected passages reviewed, not a complete semantic/visual reading",
+      "rule_count": 3
+    },
+    {
+      "id": "ARTICLE-01",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-02",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-03",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-04",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-05",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-06",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-07",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-08",
+      "title": "Toggle-Switch Guidelines - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Targeted passages reviewed",
+      "rule_count": 1
+    },
+    {
+      "id": "ARTICLE-09",
+      "title": "Toggle button design: the full run through - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-10",
+      "title": "Checkboxes &amp; Radios – 8 Free CSS Sets Plus 42 Community Designs - uiCookies",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-11",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-12",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-13",
+      "title": "Radio button design: easy selection and decision-making - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-14",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-15",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-16",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-17",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-18",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-19",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-20",
+      "title": "Designing The Perfect Slider UX — Smashing Magazine",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-21",
+      "title": "Slider UI design patterns and examples for web and mobile - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-22",
+      "title": "Slider Design: Rules of Thumb - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-23",
+      "title": "Module Tabs in Web Design: Best Practices and Solutions — Smashing Magazine",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-24",
+      "title": "Tabs, Used Right - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Targeted passages reviewed",
+      "rule_count": 1
+    },
+    {
+      "id": "ARTICLE-25",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-26",
+      "title": "Dropdowns: Design Guidelines - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-27",
+      "title": "Drop down list design: the complete guide - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-28",
+      "title": "Paging, Scrolling, and Infinite Scroll :: UXmatters",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-29",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-30",
+      "title": "Users&#x27; Pagination Preferences and &quot;View All&quot; - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-31",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-32",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-33",
+      "title": "Site Search Suggestions - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-34",
+      "title": "Breadcrumbs: 11 Design Guidelines for Desktop and Mobile - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-35",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-36",
+      "title": "Breadcrumb website design: best practices and examples - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-37",
+      "title": "Carousel/slider design best practices (with examples)",
+      "status": "unavailable",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-38",
+      "title": "Carousel Usability: Effective UI for Content Overload - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-39",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-40",
+      "title": "Best Practices for Designing UI Overlays | Adobe XD Ideas",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-41",
+      "title": "Modal window design: best practices for in-app engagement",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-42",
+      "title": "Modal &amp; Nonmodal Dialogs: When (&amp; When Not) to Use Them - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Targeted passages reviewed",
+      "rule_count": 1
+    },
+    {
+      "id": "ARTICLE-43",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-44",
+      "title": "Card UI design: fundamentals and examples - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-45",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-46",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-47",
+      "title": "Tooltip Guidelines - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Targeted passages reviewed",
+      "rule_count": 1
+    },
+    {
+      "id": "ARTICLE-48",
+      "title": "Designing Better Tooltips For Mobile User Interfaces — Smashing Magazine",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-49",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-50",
+      "title": "Navigation Design | Patterns, tips &amp; best practices - Justinmind",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-51",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-52",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-53",
+      "title": "Progress Indicators Make a Slow System Less Insufferable - NN/G",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-54",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-55",
+      "title": "Best Practices For Animated Progress Indicators — Smashing Magazine",
+      "status": "body-retrieved",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-56",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-57",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "ARTICLE-58",
+      "title": "Just a moment...",
+      "status": "blocked",
+      "reviewScope": "Retrieval only; not attributed as substantive rule evidence",
+      "rule_count": 0
+    },
+    {
+      "id": "SYSTEM-affinity",
+      "title": "Affinity help",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-ant",
+      "title": "Ant Design",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-apple",
+      "title": "Apple HIG",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-ark",
+      "title": "Ark UI",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-atlassian",
+      "title": "Atlassian",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-baseweb",
+      "title": "Base Web",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-carbon",
+      "title": "IBM Carbon",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-chakra",
+      "title": "Chakra UI",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-eui",
+      "title": "Elastic EUI",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-figma",
+      "title": "Figma help",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-fiori",
+      "title": "SAP Fiori",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-fluent",
+      "title": "Fluent",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-gimp",
+      "title": "GIMP manual",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-govuk",
+      "title": "GOV.UK",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-headless",
+      "title": "Headless UI",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-krita",
+      "title": "Krita manual",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-lightning",
+      "title": "Salesforce Lightning",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-mantine",
+      "title": "Mantine",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-material",
+      "title": "Material 3",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-mui",
+      "title": "MUI",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-patternfly",
+      "title": "PatternFly",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-photoshop",
+      "title": "Photoshop guide",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-polaris",
+      "title": "Shopify Polaris",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-primer",
+      "title": "GitHub Primer",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-radix",
+      "title": "Radix",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-react-aria",
+      "title": "React Aria",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-spectrum",
+      "title": "Adobe Spectrum",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-uswds",
+      "title": "USWDS",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "SYSTEM-xbox",
+      "title": "Xbox accessibility",
+      "status": "retrieved",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-lucide",
+      "title": "lucide",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-phosphor",
+      "title": "phosphor",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-tabler",
+      "title": "tabler",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-heroicons",
+      "title": "heroicons",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-bootstrap",
+      "title": "bootstrap",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-fluent",
+      "title": "fluent",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-healthicons",
+      "title": "healthicons",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-game-icons",
+      "title": "game-icons",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-openmoji",
+      "title": "openmoji",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-simple-icons",
+      "title": "simple-icons",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-iconify",
+      "title": "iconify",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-unsplash",
+      "title": "unsplash",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-pexels",
+      "title": "pexels",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-undraw",
+      "title": "undraw",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-inter",
+      "title": "Inter",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-sourcesans3",
+      "title": "Source Sans 3",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-fraunces",
+      "title": "Fraunces",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosansarabic",
+      "title": "Noto Sans Arabic",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notonaskharabic",
+      "title": "Noto Naskh Arabic",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-ibmplexsansarabic",
+      "title": "IBM Plex Sans Arabic",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-tajawal",
+      "title": "Tajawal",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-cairo",
+      "title": "Cairo",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-motion",
+      "title": "motion",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-animejs",
+      "title": "animejs",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-gsap",
+      "title": "gsap",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-lottie-web",
+      "title": "lottie-web",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-magic-ui",
+      "title": "magic-ui",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-react-bits",
+      "title": "react-bits",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-animate-ui",
+      "title": "animate-ui",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosans",
+      "title": "Noto Sans",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosanshebrew",
+      "title": "Noto Sans Hebrew",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosansdevanagari",
+      "title": "Noto Sans Devanagari",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosansbengali",
+      "title": "Noto Sans Bengali",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosansthai",
+      "title": "Noto Sans Thai",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosansjp",
+      "title": "Noto Sans JP",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosanssc",
+      "title": "Noto Sans SC",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-notosanskr",
+      "title": "Noto Sans KR",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-open-doodles",
+      "title": "Open Doodles",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-open-peeps",
+      "title": "Open Peeps",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-humaaans",
+      "title": "Humaaans",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "ASSET-storyset",
+      "title": "Storyset",
+      "status": "dated-catalog-evidence",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "DOMAIN-gimp-workspace",
+      "title": "GIMP main windows",
+      "status": "targeted-section-opened",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "DOMAIN-krita-workspace",
+      "title": "Krita basic concepts",
+      "status": "targeted-section-opened",
+      "reviewScope": null,
+      "rule_count": 1
+    },
+    {
+      "id": "DOMAIN-photoshop-workspace",
+      "title": "Photoshop workspace overview",
+      "status": "targeted-section-opened",
+      "reviewScope": null,
+      "rule_count": 1
+    }
+  ],
+  "boundaries": [
+    "No PDFs or article bodies shipped",
+    "Targeted source review, not exhaustive book comprehension",
+    "Starter taxonomy entries are not complete implemented widgets",
+    "Source heuristic claims are not independently replicated research"
+  ]
+}

@@ -7,13 +7,15 @@
 | المجلد | شو فيه |
 | --- | --- |
 | `RUN.md` | **الملف الواحد للوكيل:** آلية العمل كاملة |
-| `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory) |
+| `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory، inputs-messages) |
 | `prompts/` | البرومتات العامة 00–24 (من البداية للصيانة والأعطال والدروس) |
 | `commands/` | أوامر الـ Plugin (`/dragon:...`) |
 | `new-project/` | بناء مشروع جديد من الصفر (المراحل، والقوالب، واختيار اللغة وقاعدة البيانات) |
 | `security-intel/` | التهديدات، والفحص حسب اللغة، ووكيل تحديث الأخبار |
 | `ai-kits/gemini/` | مشاكل وحلول توليد النص والصور والفيديو، والمفتاح المشترك |
 | `ai-kits/mcp-and-agent/` | أمان MCP ووكلاء الذكاء الاصطناعي: المتطلبات، والهجمات، والفحص، والتصليح |
+| `plugins/dragon-ux/` | إضافة Dragon UX: تصميم وفحص الواجهة وتجربة المستخدم |
+| `tests/` | اختبارات الحارس |
 | `hooks/` | الحراس |
 | `.claude-plugin/` | تعريف الـ Plugin والـ marketplace (الريبو كله هو الـ Plugin) |
 | `assets/` و `docs/` | الشعارات وصفحة الويب |

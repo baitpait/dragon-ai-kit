@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "commerce-comparison",
+      "name": "Commerce comparison",
+      "family": "commerce",
+      "domains": [
+        "commerce",
+        "catalog",
+        "marketplace"
+      ],
+      "goal": "Compare price, availability and meaningful variants",
+      "axes": {
+        "density": 3,
+        "expression": 1,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 3
+      },
+      "composition": "Compact discovery bar; consistent product columns; optional aligned comparison view",
+      "typography": "Comparable product labels and tabular prices; less emphasis on decorative badges",
+      "signature": "Visible active facets, stock/variant facts and stable result context on Back",
+      "antiPatterns": [
+        "Large campaign hero separating filters from products"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          20,
+          32,
+          48
+        ],
+        "radiusPx": 8,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#FFFFFF",
+        "foreground": "#111827",
+        "accent": "#166534"
+      },
+      "recipe": [
+        "Structure: Compact discovery bar; consistent product columns; optional aligned comparison view.",
+        "Type/content: Comparable product labels and tabular prices; less emphasis on decorative badges.",
+        "Interaction: Visible active facets, stock/variant facts and stable result context on Back."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "boutique-gallery",
+      "name": "Boutique gallery",
+      "family": "commerce",
+      "domains": [
+        "commerce",
+        "luxury",
+        "fashion"
+      ],
+      "goal": "Browse visually distinct pieces while retaining shopping clarity",
+      "axes": {
+        "density": 1,
+        "expression": 3,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 0,
+        "motion": 1,
+        "imagery": 4
+      },
+      "composition": "Large product photography; short collection intro; unobtrusive sticky purchase context",
+      "typography": "Editorial headings with readable factual product body",
+      "signature": "Variant thumbnails, image detail zoom and locally placed availability/returns",
+      "antiPatterns": [
+        "Text over unpredictable imagery and hidden size/stock information"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          20,
+          32,
+          48
+        ],
+        "radiusPx": 8,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#FFFFFF",
+        "foreground": "#111827",
+        "accent": "#166534"
+      },
+      "recipe": [
+        "Structure: Large product photography; short collection intro; unobtrusive sticky purchase context.",
+        "Type/content: Editorial headings with readable factual product body.",
+        "Interaction: Variant thumbnails, image detail zoom and locally placed availability/returns."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "marketplace-utility",
+      "name": "Marketplace utility",
+      "family": "commerce",
+      "domains": [
+        "marketplace",
+        "commerce",
+        "service"
+      ],
+      "goal": "Scan many comparable offers from different sellers",
+      "axes": {
+        "density": 4,
+        "expression": 0,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 2
+      },
+      "composition": "Dense results list; comparable attributes; seller/trust metadata near the offer",
+      "typography": "Short labels, consistent units and compact price hierarchy",
+      "signature": "Explicit sort meaning, total cost, delivery constraints and saved query context",
+      "antiPatterns": [
+        "Badge noise and opaque ranking presented as objective quality"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          20,
+          32,
+          48
+        ],
+        "radiusPx": 8,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#FFFFFF",
+        "foreground": "#111827",
+        "accent": "#166534"
+      },
+      "recipe": [
+        "Structure: Dense results list; comparable attributes; seller/trust metadata near the offer.",
+        "Type/content: Short labels, consistent units and compact price hierarchy.",
+        "Interaction: Explicit sort meaning, total cost, delivery constraints and saved query context."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "subscription-clarity",
+      "name": "Subscription clarity",
+      "family": "commerce",
+      "domains": [
+        "saas",
+        "commerce",
+        "service"
+      ],
+      "goal": "Choose an offer and understand future commitment",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 1,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 2,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Aligned plan comparison; actual limits and billing period; checkout review",
+      "typography": "Plan title subordinate to useful price/period and included quantities",
+      "signature": "Monthly/annual state, cancellation facts and clear trial-to-paid transition",
+      "antiPatterns": [
+        "Dark patterns, preselected upsells and hidden recurring totals"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          20,
+          32,
+          48
+        ],
+        "radiusPx": 8,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#FFFFFF",
+        "foreground": "#111827",
+        "accent": "#166534"
+      },
+      "recipe": [
+        "Structure: Aligned plan comparison; actual limits and billing period; checkout review.",
+        "Type/content: Plan title subordinate to useful price/period and included quantities.",
+        "Interaction: Monthly/annual state, cancellation facts and clear trial-to-paid transition."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

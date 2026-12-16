@@ -48,7 +48,7 @@ echo "$input" | grep -qiE 'chmod[[:space:]]+(-R[[:space:]]+)?777' && block "صل
 
 # 4) ملفات الأسرار: ممنوع تعديلها أو عرضها
 echo "$input" | grep -qiE '"file_path"[[:space:]]*:[[:space:]]*"[^"]*\.env(\.(local|production|prod|development|dev|staging|test))?"' && block "تعديل ملف .env"
-echo "$input" | grep -qiE '(cat|less|more|head|tail)[[:space:]]+[^"|;]*\.env([[:space:]]|"|$)' && block "عرض محتوى ملف .env"
+echo "$input" | grep -qiE '(cat|less|more|head|tail)[[:space:]]+[^"|;]*\.env(\.(local|production|prod|development|dev|staging|test))?([[:space:]]|"|$)' && block "عرض محتوى ملف .env"
 
 # 5) مجلد كود الشركة الرئيسي: ممنوع الحذف أو النقل منه
 PROTECTED="${DRAGON_PROTECTED:-BAITPAIT}"

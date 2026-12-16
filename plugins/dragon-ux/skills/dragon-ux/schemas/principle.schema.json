@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "principle version 1",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "concise_rule",
+    "domain",
+    "evidence_type",
+    "confidence",
+    "source_ids",
+    "source_locations",
+    "last_reviewed",
+    "testable_by_script",
+    "validation_method"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "concise_rule": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "standard",
+        "research",
+        "documented_pattern",
+        "heuristic",
+        "aesthetic_preference"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "source_ids": {
+      "type": "array"
+    },
+    "source_locations": {
+      "type": "array"
+    },
+    "last_reviewed": {
+      "type": "string"
+    },
+    "testable_by_script": {
+      "type": "boolean"
+    },
+    "validation_method": {
+      "type": "string"
+    }
+  }
+}

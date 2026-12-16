@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "editorial-journal",
+      "name": "Editorial journal",
+      "family": "editorial",
+      "domains": [
+        "editorial",
+        "marketing",
+        "culture"
+      ],
+      "goal": "Read and explore a distinctive body of content",
+      "axes": {
+        "density": 1,
+        "expression": 3,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 0,
+        "motion": 0,
+        "imagery": 3
+      },
+      "composition": "Asymmetric lead story; consistent article measure; secondary index rail",
+      "typography": "Expressive display face if licensed; quiet readable body; visible captions and bylines",
+      "signature": "Feature image tied to story, pull quote used sparingly and related articles after reading",
+      "antiPatterns": [
+        "Hero headline without content substance and identical tiles for every story"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          64
+        ],
+        "radiusPx": 0,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF8F4",
+        "foreground": "#1C1917",
+        "accent": "#9A3412"
+      },
+      "recipe": [
+        "Structure: Asymmetric lead story; consistent article measure; secondary index rail.",
+        "Type/content: Expressive display face if licensed; quiet readable body; visible captions and bylines.",
+        "Interaction: Feature image tied to story, pull quote used sparingly and related articles after reading."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "swiss-grid",
+      "name": "Swiss grid",
+      "family": "editorial",
+      "domains": [
+        "portfolio",
+        "editorial",
+        "marketing"
+      ],
+      "goal": "Make hierarchy through alignment and type",
+      "axes": {
+        "density": 2,
+        "expression": 3,
+        "warmth": 0,
+        "tonalContrast": 4,
+        "depth": 0,
+        "radius": 0,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Strict column alignment; oversized but bounded title; explicit section indexing",
+      "typography": "Strong sans display; stable baseline rhythm; numeric section markers",
+      "signature": "Rules, typographic labels and deliberate asymmetric whitespace",
+      "antiPatterns": [
+        "Random masonry offsets that destroy reading order"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          64
+        ],
+        "radiusPx": 0,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF8F4",
+        "foreground": "#1C1917",
+        "accent": "#9A3412"
+      },
+      "recipe": [
+        "Structure: Strict column alignment; oversized but bounded title; explicit section indexing.",
+        "Type/content: Strong sans display; stable baseline rhythm; numeric section markers.",
+        "Interaction: Rules, typographic labels and deliberate asymmetric whitespace."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "luxury-narrative",
+      "name": "Luxury narrative",
+      "family": "editorial",
+      "domains": [
+        "luxury",
+        "commerce",
+        "hospitality"
+      ],
+      "goal": "Tell a premium product story without concealing purchase facts",
+      "axes": {
+        "density": 0,
+        "expression": 3,
+        "warmth": 3,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 0,
+        "motion": 1,
+        "imagery": 4
+      },
+      "composition": "Few large images; paced story sections; compact factual purchase rail",
+      "typography": "Editorial display with measured body width; avoid unreadably thin small text",
+      "signature": "Material/detail photography with clear price, availability and booking CTA",
+      "antiPatterns": [
+        "Low-contrast gold labels, tiny navigation and endless cinematic intro"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          64
+        ],
+        "radiusPx": 0,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF8F4",
+        "foreground": "#1C1917",
+        "accent": "#9A3412"
+      },
+      "recipe": [
+        "Structure: Few large images; paced story sections; compact factual purchase rail.",
+        "Type/content: Editorial display with measured body width; avoid unreadably thin small text.",
+        "Interaction: Material/detail photography with clear price, availability and booking CTA."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "knowledge-reader",
+      "name": "Knowledge reader",
+      "family": "editorial",
+      "domains": [
+        "education",
+        "documentation",
+        "research"
+      ],
+      "goal": "Sustained comprehension and reference navigation",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 1,
+        "tonalContrast": 2,
+        "depth": 0,
+        "radius": 0,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Table of contents; bounded article column; stable footnotes/references rail",
+      "typography": "Comfortable body leading and meaningful heading levels; code/math use their own roles",
+      "signature": "In-page anchor links, definitions near use and print-friendly article structure",
+      "antiPatterns": [
+        "Dense marketing chrome interrupting the reading measure"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          64
+        ],
+        "radiusPx": 0,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF8F4",
+        "foreground": "#1C1917",
+        "accent": "#9A3412"
+      },
+      "recipe": [
+        "Structure: Table of contents; bounded article column; stable footnotes/references rail.",
+        "Type/content: Comfortable body leading and meaningful heading levels; code/math use their own roles.",
+        "Interaction: In-page anchor links, definitions near use and print-friendly article structure."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

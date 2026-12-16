@@ -1,12 +1,22 @@
 {
   "name": "baitpait",
   "description": "Bait Pait plugins for Claude Code",
-  "owner": { "name": "Bait Pait - بيت البرمجيات", "email": "info@baitpait.com" },
+  "owner": {
+    "name": "Bait Pait - بيت البرمجيات",
+    "email": "info@baitpait.com"
+  },
   "plugins": [
     {
       "name": "dragon",
       "source": "./",
-      "description": "From idea to production with AI coding agents: guided start, project lifecycle, production checks, AI/MCP security, Arabic RTL, safety guards."
+      "description": "From idea to production with AI coding agents: guided start, project lifecycle, production checks, AI/MCP security, Arabic RTL, safety guards.",
+      "version": "1.7.0"
+    },
+    {
+      "name": "dragon-ux",
+      "source": "./plugins/dragon-ux",
+      "version": "1.0.0",
+      "description": "Dragon UX by Bait Pait: product UI and UX design, review and fixing: states, error/success/empty messages, forms, accessibility (WCAG 2.2 AA), mobile, RTL and any language, design systems, user flows, SEO and AI-search (GEO)."
     }
   ]
 }

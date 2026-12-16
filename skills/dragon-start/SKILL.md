@@ -80,7 +80,7 @@ description: نقطة البداية لأي شغل بـ Dragon. بتسأل ال�
 1. **الذاكرة أول (إجباري):** إذا ما في `CLAUDE.md` أو `docs/memory/`: برومت `4-claude-md`، بعدين `11-project-memory`، **قبل أي فحص.**
 2. **الفحص العام دايمًا:** `2-full-check` (production-ready) + `security-intel/P-threats-check.md` (حسب اللغة، مع تحديث الأخبار).
 3. السيناريوهات: `scenario-testing` بوضع النظام الكامل، على **كل** الأقسام.
-   **مهم:** الفحص لازم يغطي المجالات الـ 16 بـ «خريطة التغطية» (بملف RUN.md وبمهارة production-ready)، مش مجال واحد. المصاري مجال من 16.
+   **مهم:** الفحص لازم يغطي المجالات الـ 17 بـ «خريطة التغطية» (بملف RUN.md وبمهارة production-ready)، مش مجال واحد. المصاري مجال من 17.
 4. حسب السؤال 2:
    - ذكاء اصطناعي توليد ← `ai-kits/gemini/P-gemini-check.md` (إذا مزوّد غير Gemini: نفس البنود، وبدّل أسماء الخدمة).
    - وكيل و/أو MCP ← `ai-kits/mcp-and-agent/prompts/P1-check.md`.
@@ -100,6 +100,7 @@ description: نقطة البداية لأي شغل بـ Dragon. بتسأل ال�
 - ميزة جديدة ← `5-feature-scenarios` بعدين `new-project/prompts/N4-feature.md`.
 - خطأ من زبون ← `6-bug-to-test`.
 - قبل إصدار أو تسليم ← مهارة `qa` (فحص يدوي، وأجهزة، ورجوع، و UAT).
+- نماذج وخانات ورسائل ← مهارة `inputs-messages` (`/dragon:inputs`). وفحص الواجهة وتجربة المستخدم ← إضافة Dragon UX إذا مركّبة (`/dragon-ux:audit`).
 - قبل نشر أي تعديل ← `prompts/13-change-review.md`.
 - بعد التصليح ← `prompts/15-retest.md`. وتسليم الفحص لمبرمج ← `prompts/16-dev-handover.md`.
 - **إذا المشروع شغّال للناس:** وضع الطوارئ (RUN.md 1c).

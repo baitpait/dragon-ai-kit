@@ -1,0 +1,26 @@
+{
+  "name": "dragon-ux",
+  "displayName": "Dragon UX by Bait Pait",
+  "version": "1.0.0",
+  "description": "Product UI and UX design, review and fixing across states, messages and copy, forms, accessibility (WCAG 2.2 AA), mobile and responsive, RTL and any language, design systems, information architecture, user flows, SEO and GEO. Part of the Dragon family.",
+  "author": {
+    "name": "Bait Pait - بيت البرمجيات وتكنولوجيا المعلومات",
+    "email": "info@baitpait.com"
+  },
+  "homepage": "https://github.com/baitpait/dragon-ai-kit/tree/main/plugins/dragon-ux",
+  "repository": "https://github.com/baitpait/dragon-ai-kit",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "ux",
+    "ui",
+    "accessibility",
+    "wcag",
+    "rtl",
+    "arabic",
+    "localization",
+    "design-system",
+    "seo",
+    "geo"
+  ]
+}

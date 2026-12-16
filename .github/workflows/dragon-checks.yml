@@ -1,0 +1,29 @@
+name: Dragon checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Guard tests (every real incident is a test)
+        run: bash tests/guard-test.sh
+      - name: Public repo hygiene (no secrets, env files, reports, private paths)
+        run: bash tests/public-check.sh
+      - name: Scripts parse
+        run: |
+          for f in hooks/*.sh tests/*.sh; do bash -n "$f"; done
+          for f in plugins/dragon-ux/skills/dragon-ux/scripts/*.mjs; do node --check "$f"; done
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

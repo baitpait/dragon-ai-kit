@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "warm-craft",
+      "name": "Warm craft",
+      "family": "organic",
+      "domains": [
+        "culture",
+        "commerce",
+        "portfolio"
+      ],
+      "goal": "Communicate material authenticity and human process",
+      "axes": {
+        "density": 1,
+        "expression": 2,
+        "warmth": 4,
+        "tonalContrast": 2,
+        "depth": 0,
+        "radius": 2,
+        "motion": 0,
+        "imagery": 3
+      },
+      "composition": "Material-led introduction; process story; small consistent product/project index",
+      "typography": "Humanist or approved serif display; plain factual captions",
+      "signature": "Natural photography, textured accent areas and solid readable body surfaces",
+      "antiPatterns": [
+        "Texture behind essential text and decorative handwriting for controls"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          56
+        ],
+        "radiusPx": 12,
+        "bodyPx": 17,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF7F2",
+        "foreground": "#292524",
+        "accent": "#3F6212"
+      },
+      "recipe": [
+        "Structure: Material-led introduction; process story; small consistent product/project index.",
+        "Type/content: Humanist or approved serif display; plain factual captions.",
+        "Interaction: Natural photography, textured accent areas and solid readable body surfaces."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "eco-field",
+      "name": "Eco field",
+      "family": "organic",
+      "domains": [
+        "sustainability",
+        "service",
+        "marketing"
+      ],
+      "goal": "Explain tangible environmental work with traceable facts",
+      "axes": {
+        "density": 1,
+        "expression": 2,
+        "warmth": 3,
+        "tonalContrast": 2,
+        "depth": 0,
+        "radius": 2,
+        "motion": 0,
+        "imagery": 3
+      },
+      "composition": "Project map/index; measured outcomes with provenance; action near the relevant evidence",
+      "typography": "Readable humanist hierarchy; explicit units and dates",
+      "signature": "Real project imagery, source links and transparent progress states",
+      "antiPatterns": [
+        "Unsubstantiated green claims and leaf decorations replacing evidence"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          56
+        ],
+        "radiusPx": 12,
+        "bodyPx": 17,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF7F2",
+        "foreground": "#292524",
+        "accent": "#3F6212"
+      },
+      "recipe": [
+        "Structure: Project map/index; measured outcomes with provenance; action near the relevant evidence.",
+        "Type/content: Readable humanist hierarchy; explicit units and dates.",
+        "Interaction: Real project imagery, source links and transparent progress states."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "wellness-calm",
+      "name": "Wellness calm",
+      "family": "organic",
+      "domains": [
+        "health",
+        "wellness",
+        "service"
+      ],
+      "goal": "Help people understand an option without pressure",
+      "axes": {
+        "density": 0,
+        "expression": 1,
+        "warmth": 3,
+        "tonalContrast": 2,
+        "depth": 1,
+        "radius": 3,
+        "motion": 0,
+        "imagery": 2
+      },
+      "composition": "Quiet content column; predictable booking/service steps; clear help and recovery",
+      "typography": "Readable generous body; calm headings without weak text contrast",
+      "signature": "Clear appointment facts, costs and gentle form validation",
+      "antiPatterns": [
+        "Faint pastel text and decorative animations during anxious tasks"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          56
+        ],
+        "radiusPx": 12,
+        "bodyPx": 17,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF7F2",
+        "foreground": "#292524",
+        "accent": "#3F6212"
+      },
+      "recipe": [
+        "Structure: Quiet content column; predictable booking/service steps; clear help and recovery.",
+        "Type/content: Readable generous body; calm headings without weak text contrast.",
+        "Interaction: Clear appointment facts, costs and gentle form validation."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "community-local",
+      "name": "Community local",
+      "family": "organic",
+      "domains": [
+        "community",
+        "service",
+        "events"
+      ],
+      "goal": "Find nearby activities and practical participation details",
+      "axes": {
+        "density": 2,
+        "expression": 2,
+        "warmth": 4,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 2,
+        "motion": 0,
+        "imagery": 3
+      },
+      "composition": "Accessible event list/map alternatives; date/location first; registration path nearby",
+      "typography": "Friendly clear titles with readable date/time hierarchy",
+      "signature": "Human photography, transport/accessibility facts and low-friction contact",
+      "antiPatterns": [
+        "Image-only event posters and missing locale/timezone information"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          40,
+          56
+        ],
+        "radiusPx": 12,
+        "bodyPx": 17,
+        "bodyLineHeight": 1.5,
+        "surface": "#FAF7F2",
+        "foreground": "#292524",
+        "accent": "#3F6212"
+      },
+      "recipe": [
+        "Structure: Accessible event list/map alternatives; date/location first; registration path nearby.",
+        "Type/content: Friendly clear titles with readable date/time hierarchy.",
+        "Interaction: Human photography, transport/accessibility facts and low-friction contact."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

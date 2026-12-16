@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decision version 1",
+  "type": "object",
+  "required": [
+    "selected",
+    "alternatives",
+    "constraints"
+  ],
+  "properties": {
+    "selected": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "alternatives": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "constraints": {
+      "description": "See compiled manifest/schema version 1"
+    }
+  }
+}

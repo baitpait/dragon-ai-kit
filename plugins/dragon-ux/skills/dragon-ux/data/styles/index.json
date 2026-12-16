@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "profileCount": 32,
+  "axisScale": "0..4 descriptive features; tonalContrast is not WCAG contrast",
+  "profiles": [
+    {
+      "id": "productive-console",
+      "name": "Productive console",
+      "family": "productive",
+      "file": "productive.json",
+      "domains": [
+        "enterprise",
+        "payments",
+        "operations"
+      ],
+      "goal": "Comparison and frequent keyboard work"
+    },
+    {
+      "id": "calm-workspace",
+      "name": "Calm workspace",
+      "family": "productive",
+      "file": "productive.json",
+      "domains": [
+        "enterprise",
+        "saas",
+        "collaboration"
+      ],
+      "goal": "Long daily sessions and low visual fatigue"
+    },
+    {
+      "id": "developer-utility",
+      "name": "Developer utility",
+      "family": "productive",
+      "file": "productive.json",
+      "domains": [
+        "developer",
+        "saas",
+        "tools"
+      ],
+      "goal": "Fast inspection of code, logs and configuration"
+    },
+    {
+      "id": "clinical-clarity",
+      "name": "Clinical clarity",
+      "family": "productive",
+      "file": "productive.json",
+      "domains": [
+        "health",
+        "enterprise",
+        "service"
+      ],
+      "goal": "Read and act accurately on consequential records"
+    },
+    {
+      "id": "editorial-journal",
+      "name": "Editorial journal",
+      "family": "editorial",
+      "file": "editorial.json",
+      "domains": [
+        "editorial",
+        "marketing",
+        "culture"
+      ],
+      "goal": "Read and explore a distinctive body of content"
+    },
+    {
+      "id": "swiss-grid",
+      "name": "Swiss grid",
+      "family": "editorial",
+      "file": "editorial.json",
+      "domains": [
+        "portfolio",
+        "editorial",
+        "marketing"
+      ],
+      "goal": "Make hierarchy through alignment and type"
+    },
+    {
+      "id": "luxury-narrative",
+      "name": "Luxury narrative",
+      "family": "editorial",
+      "file": "editorial.json",
+      "domains": [
+        "luxury",
+        "commerce",
+        "hospitality"
+      ],
+      "goal": "Tell a premium product story without concealing purchase facts"
+    },
+    {
+      "id": "knowledge-reader",
+      "name": "Knowledge reader",
+      "family": "editorial",
+      "file": "editorial.json",
+      "domains": [
+        "education",
+        "documentation",
+        "research"
+      ],
+      "goal": "Sustained comprehension and reference navigation"
+    },
+    {
+      "id": "commerce-comparison",
+      "name": "Commerce comparison",
+      "family": "commerce",
+      "file": "commerce.json",
+      "domains": [
+        "commerce",
+        "catalog",
+        "marketplace"
+      ],
+      "goal": "Compare price, availability and meaningful variants"
+    },
+    {
+      "id": "boutique-gallery",
+      "name": "Boutique gallery",
+      "family": "commerce",
+      "file": "commerce.json",
+      "domains": [
+        "commerce",
+        "luxury",
+        "fashion"
+      ],
+      "goal": "Browse visually distinct pieces while retaining shopping clarity"
+    },
+    {
+      "id": "marketplace-utility",
+      "name": "Marketplace utility",
+      "family": "commerce",
+      "file": "commerce.json",
+      "domains": [
+        "marketplace",
+        "commerce",
+        "service"
+      ],
+      "goal": "Scan many comparable offers from different sellers"
+    },
+    {
+      "id": "subscription-clarity",
+      "name": "Subscription clarity",
+      "family": "commerce",
+      "file": "commerce.json",
+      "domains": [
+        "saas",
+        "commerce",
+        "service"
+      ],
+      "goal": "Choose an offer and understand future commitment"
+    },
+    {
+      "id": "warm-craft",
+      "name": "Warm craft",
+      "family": "organic",
+      "file": "organic.json",
+      "domains": [
+        "culture",
+        "commerce",
+        "portfolio"
+      ],
+      "goal": "Communicate material authenticity and human process"
+    },
+    {
+      "id": "eco-field",
+      "name": "Eco field",
+      "family": "organic",
+      "file": "organic.json",
+      "domains": [
+        "sustainability",
+        "service",
+        "marketing"
+      ],
+      "goal": "Explain tangible environmental work with traceable facts"
+    },
+    {
+      "id": "wellness-calm",
+      "name": "Wellness calm",
+      "family": "organic",
+      "file": "organic.json",
+      "domains": [
+        "health",
+        "wellness",
+        "service"
+      ],
+      "goal": "Help people understand an option without pressure"
+    },
+    {
+      "id": "community-local",
+      "name": "Community local",
+      "family": "organic",
+      "file": "organic.json",
+      "domains": [
+        "community",
+        "service",
+        "events"
+      ],
+      "goal": "Find nearby activities and practical participation details"
+    },
+    {
+      "id": "neo-brutalist",
+      "name": "Neo-brutalist expressive",
+      "family": "expressive",
+      "file": "expressive.json",
+      "domains": [
+        "portfolio",
+        "culture",
+        "campaign"
+      ],
+      "goal": "Communicate a bold voice through graphic hierarchy"
+    },
+    {
+      "id": "kinetic-poster",
+      "name": "Kinetic poster",
+      "family": "expressive",
+      "file": "expressive.json",
+      "domains": [
+        "events",
+        "culture",
+        "campaign"
+      ],
+      "goal": "Create an event identity with a clear registration path"
+    },
+    {
+      "id": "geometric-play",
+      "name": "Geometric play",
+      "family": "expressive",
+      "file": "expressive.json",
+      "domains": [
+        "culture",
+        "marketing",
+        "creative"
+      ],
+      "goal": "Create recognizable personality through a small geometric vocabulary"
+    },
+    {
+      "id": "bento-story",
+      "name": "Bento story",
+      "family": "expressive",
+      "file": "expressive.json",
+      "domains": [
+        "marketing",
+        "portfolio",
+        "saas"
+      ],
+      "goal": "Summarize different product capabilities without flattening hierarchy"
+    },
+    {
+      "id": "technical-blueprint",
+      "name": "Technical blueprint",
+      "family": "technical",
+      "file": "technical.json",
+      "domains": [
+        "engineering",
+        "developer",
+        "research"
+      ],
+      "goal": "Explain systems and inspect precise technical content"
+    },
+    {
+      "id": "observability-dark",
+      "name": "Observability dark",
+      "family": "technical",
+      "file": "technical.json",
+      "domains": [
+        "operations",
+        "monitoring",
+        "enterprise"
+      ],
+      "goal": "Identify incidents and act on live operational signals"
+    },
+    {
+      "id": "financial-terminal",
+      "name": "Financial terminal",
+      "family": "technical",
+      "file": "technical.json",
+      "domains": [
+        "finance",
+        "enterprise",
+        "payments"
+      ],
+      "goal": "Compare amounts and consequential changes precisely"
+    },
+    {
+      "id": "research-lab",
+      "name": "Research lab",
+      "family": "technical",
+      "file": "technical.json",
+      "domains": [
+        "research",
+        "analytics",
+        "education"
+      ],
+      "goal": "Inspect methods, evidence and uncertainty"
+    },
+    {
+      "id": "glass-utility",
+      "name": "Glass utility",
+      "family": "spatial",
+      "file": "spatial.json",
+      "domains": [
+        "media",
+        "tools",
+        "creative"
+      ],
+      "goal": "Keep floating controls in spatial context"
+    },
+    {
+      "id": "layered-canvas",
+      "name": "Layered canvas",
+      "family": "spatial",
+      "file": "spatial.json",
+      "domains": [
+        "creative",
+        "tools",
+        "saas"
+      ],
+      "goal": "Keep a workspace and tools spatially understandable"
+    },
+    {
+      "id": "soft-depth",
+      "name": "Soft depth",
+      "family": "spatial",
+      "file": "spatial.json",
+      "domains": [
+        "service",
+        "saas",
+        "personal"
+      ],
+      "goal": "Offer gentle depth while keeping controls obvious"
+    },
+    {
+      "id": "ambient-media",
+      "name": "Ambient media",
+      "family": "spatial",
+      "file": "spatial.json",
+      "domains": [
+        "media",
+        "hospitality",
+        "culture"
+      ],
+      "goal": "Let imagery set a mood without delaying navigation"
+    },
+    {
+      "id": "learning-path",
+      "name": "Learning path",
+      "family": "learning",
+      "file": "learning.json",
+      "domains": [
+        "education",
+        "learning",
+        "onboarding"
+      ],
+      "goal": "Make progression and recovery understandable"
+    },
+    {
+      "id": "playful-primary",
+      "name": "Playful primary",
+      "family": "learning",
+      "file": "learning.json",
+      "domains": [
+        "children",
+        "learning",
+        "education"
+      ],
+      "goal": "Explain one learning task and give encouraging feedback"
+    },
+    {
+      "id": "academic-course",
+      "name": "Academic course",
+      "family": "learning",
+      "file": "learning.json",
+      "domains": [
+        "education",
+        "research",
+        "learning"
+      ],
+      "goal": "Support structured study and resource reference"
+    },
+    {
+      "id": "focus-practice",
+      "name": "Focus practice",
+      "family": "learning",
+      "file": "learning.json",
+      "domains": [
+        "learning",
+        "wellness",
+        "tools"
+      ],
+      "goal": "Help a person finish one practice session with minimal distraction"
+    }
+  ]
+}

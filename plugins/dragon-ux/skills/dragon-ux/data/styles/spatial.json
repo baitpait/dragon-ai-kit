@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "glass-utility",
+      "name": "Glass utility",
+      "family": "spatial",
+      "domains": [
+        "media",
+        "tools",
+        "creative"
+      ],
+      "goal": "Keep floating controls in spatial context",
+      "axes": {
+        "density": 1,
+        "expression": 2,
+        "warmth": 0,
+        "tonalContrast": 2,
+        "depth": 3,
+        "radius": 3,
+        "motion": 1,
+        "imagery": 3
+      },
+      "composition": "Opaque working canvas; restrained translucent control rail; clear modal boundaries",
+      "typography": "High-legibility control labels; no thin small text over blur",
+      "signature": "Backdrop-aware material with opaque fallback and measured pair states",
+      "antiPatterns": [
+        "Glass beneath dense tables, amounts or unpredictable essential body text"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 16,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#F1F5F9",
+        "foreground": "#0F172A",
+        "accent": "#4338CA"
+      },
+      "recipe": [
+        "Structure: Opaque working canvas; restrained translucent control rail; clear modal boundaries.",
+        "Type/content: High-legibility control labels; no thin small text over blur.",
+        "Interaction: Backdrop-aware material with opaque fallback and measured pair states."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/materials.md"
+      ],
+      "avoidDomains": [
+        "payments",
+        "finance",
+        "clinical"
+      ]
+    },
+    {
+      "id": "layered-canvas",
+      "name": "Layered canvas",
+      "family": "spatial",
+      "domains": [
+        "creative",
+        "tools",
+        "saas"
+      ],
+      "goal": "Keep a workspace and tools spatially understandable",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 2,
+        "radius": 2,
+        "motion": 1,
+        "imagery": 2
+      },
+      "composition": "Stable canvas; local tool rails; inspector; overlays with purposeful depth",
+      "typography": "Quiet utility roles and strong selected-object labels",
+      "signature": "Layer order, selected state and shortcut discoverability",
+      "antiPatterns": [
+        "Every panel floating with the same shadow and unclear focus order"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 16,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#F1F5F9",
+        "foreground": "#0F172A",
+        "accent": "#4338CA"
+      },
+      "recipe": [
+        "Structure: Stable canvas; local tool rails; inspector; overlays with purposeful depth.",
+        "Type/content: Quiet utility roles and strong selected-object labels.",
+        "Interaction: Layer order, selected state and shortcut discoverability."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/materials.md"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "soft-depth",
+      "name": "Soft depth",
+      "family": "spatial",
+      "domains": [
+        "service",
+        "saas",
+        "personal"
+      ],
+      "goal": "Offer gentle depth while keeping controls obvious",
+      "axes": {
+        "density": 1,
+        "expression": 1,
+        "warmth": 2,
+        "tonalContrast": 2,
+        "depth": 2,
+        "radius": 4,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Simple grouped panels; sparse elevation for interaction/state",
+      "typography": "Readable sans roles; understated but distinct action labels",
+      "signature": "Explicit control boundaries and focus rings despite soft surfaces",
+      "antiPatterns": [
+        "Neumorphic shadows used as the sole input/button affordance"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 16,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#F1F5F9",
+        "foreground": "#0F172A",
+        "accent": "#4338CA"
+      },
+      "recipe": [
+        "Structure: Simple grouped panels; sparse elevation for interaction/state.",
+        "Type/content: Readable sans roles; understated but distinct action labels.",
+        "Interaction: Explicit control boundaries and focus rings despite soft surfaces."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/materials.md"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "ambient-media",
+      "name": "Ambient media",
+      "family": "spatial",
+      "domains": [
+        "media",
+        "hospitality",
+        "culture"
+      ],
+      "goal": "Let imagery set a mood without delaying navigation",
+      "axes": {
+        "density": 0,
+        "expression": 3,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 2,
+        "radius": 2,
+        "motion": 2,
+        "imagery": 4
+      },
+      "composition": "Immersive media frame; stable opaque navigation and caption/action rail",
+      "typography": "Short expressive title and readable captions outside variable imagery",
+      "signature": "Poster frame, pause/mute, reduced-motion/static fallback and visible context",
+      "antiPatterns": [
+        "Autoplay motion or overlays obscuring essential text"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 16,
+        "bodyPx": 16,
+        "bodyLineHeight": 1.5,
+        "surface": "#F1F5F9",
+        "foreground": "#0F172A",
+        "accent": "#4338CA"
+      },
+      "recipe": [
+        "Structure: Immersive media frame; stable opaque navigation and caption/action rail.",
+        "Type/content: Short expressive title and readable captions outside variable imagery.",
+        "Interaction: Poster frame, pause/mute, reduced-motion/static fallback and visible context."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/materials.md"
+      ],
+      "avoidDomains": [
+        "payments",
+        "finance",
+        "clinical"
+      ]
+    }
+  ]
+}

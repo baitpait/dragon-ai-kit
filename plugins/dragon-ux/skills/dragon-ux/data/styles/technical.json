@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "technical-blueprint",
+      "name": "Technical blueprint",
+      "family": "technical",
+      "domains": [
+        "engineering",
+        "developer",
+        "research"
+      ],
+      "goal": "Explain systems and inspect precise technical content",
+      "axes": {
+        "density": 3,
+        "expression": 2,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 0,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Overview schematic; aligned specification rows; local detail panels",
+      "typography": "Monospace for identifiers/measurements, sans for prose and controls",
+      "signature": "Unit labels, annotation legends and keyboard-accessible diagrams/data alternatives",
+      "antiPatterns": [
+        "Tiny blueprint labels and decorative grid lines behind text"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 3,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#111827",
+        "foreground": "#F9FAFB",
+        "accent": "#67E8F9"
+      },
+      "recipe": [
+        "Structure: Overview schematic; aligned specification rows; local detail panels.",
+        "Type/content: Monospace for identifiers/measurements, sans for prose and controls.",
+        "Interaction: Unit labels, annotation legends and keyboard-accessible diagrams/data alternatives."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+        "https://atlassian.design/foundations/spacing"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "observability-dark",
+      "name": "Observability dark",
+      "family": "technical",
+      "domains": [
+        "operations",
+        "monitoring",
+        "enterprise"
+      ],
+      "goal": "Identify incidents and act on live operational signals",
+      "axes": {
+        "density": 4,
+        "expression": 0,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 1,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Time range/filter band; primary signal with linked timeline; incident list below",
+      "typography": "Compact numeric roles with restrained status colors and explicit units",
+      "signature": "Data freshness, disconnected state and correlated time selections",
+      "antiPatterns": [
+        "Auto-updating charts without pause/context and rainbow statuses"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 3,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#111827",
+        "foreground": "#F9FAFB",
+        "accent": "#67E8F9"
+      },
+      "recipe": [
+        "Structure: Time range/filter band; primary signal with linked timeline; incident list below.",
+        "Type/content: Compact numeric roles with restrained status colors and explicit units.",
+        "Interaction: Data freshness, disconnected state and correlated time selections."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+        "https://atlassian.design/foundations/spacing"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "financial-terminal",
+      "name": "Financial terminal",
+      "family": "technical",
+      "domains": [
+        "finance",
+        "enterprise",
+        "payments"
+      ],
+      "goal": "Compare amounts and consequential changes precisely",
+      "axes": {
+        "density": 4,
+        "expression": 0,
+        "warmth": 0,
+        "tonalContrast": 4,
+        "depth": 0,
+        "radius": 0,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Aligned ledger/order view; totals and currency explicit; review actions separated",
+      "typography": "Tabular numbers, clear sign/precision, readable text labels",
+      "signature": "Delta plus absolute amount, timestamps and duplicate-protected confirmation",
+      "antiPatterns": [
+        "Green/red-only meaning and decorative live tickers"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 3,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#111827",
+        "foreground": "#F9FAFB",
+        "accent": "#67E8F9"
+      },
+      "recipe": [
+        "Structure: Aligned ledger/order view; totals and currency explicit; review actions separated.",
+        "Type/content: Tabular numbers, clear sign/precision, readable text labels.",
+        "Interaction: Delta plus absolute amount, timestamps and duplicate-protected confirmation."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+        "https://atlassian.design/foundations/spacing"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "research-lab",
+      "name": "Research lab",
+      "family": "technical",
+      "domains": [
+        "research",
+        "analytics",
+        "education"
+      ],
+      "goal": "Inspect methods, evidence and uncertainty",
+      "axes": {
+        "density": 3,
+        "expression": 1,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Question/method context; comparable result table/plot; source/method rail",
+      "typography": "Readable body, aligned statistics and clear uncertainty notation",
+      "signature": "Sample/period labels, accessible chart data and reproducible analysis references",
+      "antiPatterns": [
+        "Charts presented without scales, samples or provenance"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 3,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#111827",
+        "foreground": "#F9FAFB",
+        "accent": "#67E8F9"
+      },
+      "recipe": [
+        "Structure: Question/method context; comparable result table/plot; source/method rail.",
+        "Type/content: Readable body, aligned statistics and clear uncertainty notation.",
+        "Interaction: Sample/period labels, accessible chart data and reproducible analysis references."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview",
+        "https://atlassian.design/foundations/spacing"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "learning-path",
+      "name": "Learning path",
+      "family": "learning",
+      "domains": [
+        "education",
+        "learning",
+        "onboarding"
+      ],
+      "goal": "Make progression and recovery understandable",
+      "axes": {
+        "density": 1,
+        "expression": 2,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 3,
+        "motion": 1,
+        "imagery": 2
+      },
+      "composition": "Current lesson/task dominant; path context secondary; feedback near response",
+      "typography": "Readable instructional body and simple progress labels",
+      "signature": "Clear current/completed/next states and retry without losing progress",
+      "antiPatterns": [
+        "A decorative journey map that hides the current task"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 12,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#172554",
+        "accent": "#1E40AF"
+      },
+      "recipe": [
+        "Structure: Current lesson/task dominant; path context secondary; feedback near response.",
+        "Type/content: Readable instructional body and simple progress labels.",
+        "Interaction: Clear current/completed/next states and retry without losing progress."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/",
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "playful-primary",
+      "name": "Playful primary",
+      "family": "learning",
+      "domains": [
+        "children",
+        "learning",
+        "education"
+      ],
+      "goal": "Explain one learning task and give encouraging feedback",
+      "axes": {
+        "density": 0,
+        "expression": 4,
+        "warmth": 3,
+        "tonalContrast": 4,
+        "depth": 0,
+        "radius": 4,
+        "motion": 1,
+        "imagery": 3
+      },
+      "composition": "One instruction; few clear choices; prominent hint/retry and next step",
+      "typography": "Readable large control labels; semantic names for illustrations",
+      "signature": "Non-color feedback, keyboard/tap alternatives and bounded celebratory motion",
+      "antiPatterns": [
+        "Shaming errors, streak pressure and competing animated mascots"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 12,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#172554",
+        "accent": "#1E40AF"
+      },
+      "recipe": [
+        "Structure: One instruction; few clear choices; prominent hint/retry and next step.",
+        "Type/content: Readable large control labels; semantic names for illustrations.",
+        "Interaction: Non-color feedback, keyboard/tap alternatives and bounded celebratory motion."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/",
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": [
+        "payments",
+        "finance",
+        "clinical"
+      ]
+    },
+    {
+      "id": "academic-course",
+      "name": "Academic course",
+      "family": "learning",
+      "domains": [
+        "education",
+        "research",
+        "learning"
+      ],
+      "goal": "Support structured study and resource reference",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 1,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 1
+      },
+      "composition": "Course outline; focused lesson area; resources/notes clearly separated",
+      "typography": "Reading-first body hierarchy and clear content/assessment distinction",
+      "signature": "Resumable location, accessible media controls and explicit assessment state",
+      "antiPatterns": [
+        "Dashboard metrics taking priority over lesson material"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 12,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#172554",
+        "accent": "#1E40AF"
+      },
+      "recipe": [
+        "Structure: Course outline; focused lesson area; resources/notes clearly separated.",
+        "Type/content: Reading-first body hierarchy and clear content/assessment distinction.",
+        "Interaction: Resumable location, accessible media controls and explicit assessment state."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/",
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "focus-practice",
+      "name": "Focus practice",
+      "family": "learning",
+      "domains": [
+        "learning",
+        "wellness",
+        "tools"
+      ],
+      "goal": "Help a person finish one practice session with minimal distraction",
+      "axes": {
+        "density": 0,
+        "expression": 1,
+        "warmth": 2,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 3,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Single exercise area; essential settings nearby; progress summarized after completion",
+      "typography": "Large readable task text; quiet control labels",
+      "signature": "Pause/resume, optional timing and clear completion without confetti dependency",
+      "antiPatterns": [
+        "Forced countdowns or hidden exit controls"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          16,
+          24,
+          32,
+          48
+        ],
+        "radiusPx": 12,
+        "bodyPx": 18,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#172554",
+        "accent": "#1E40AF"
+      },
+      "recipe": [
+        "Structure: Single exercise area; essential settings nearby; progress summarized after completion.",
+        "Type/content: Large readable task text; quiet control labels.",
+        "Interaction: Pause/resume, optional timing and clear completion without confetti dependency."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://designsystem.digital.gov/design-principles/",
+        "https://fluent2.microsoft.design/layout"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

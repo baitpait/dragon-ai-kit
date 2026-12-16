@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "authority": "authored heuristics; not a validated preference dataset",
+  "accessed": "2026-11-16",
+  "profiles": [
+    {
+      "id": "productive-console",
+      "name": "Productive console",
+      "family": "productive",
+      "domains": [
+        "enterprise",
+        "payments",
+        "operations"
+      ],
+      "goal": "Comparison and frequent keyboard work",
+      "axes": {
+        "density": 4,
+        "expression": 0,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Persistent task rail; compact filter toolbar; aligned table with a separate detail pane",
+      "typography": "Compact sans roles; tabular numerals for amounts; medium-weight section labels",
+      "signature": "Sticky column headers, explicit row selection and inspectable batch actions",
+      "antiPatterns": [
+        "Oversized KPI cards that push actionable rows below the fold"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 6,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#111827",
+        "accent": "#1D4ED8"
+      },
+      "recipe": [
+        "Structure: Persistent task rail; compact filter toolbar; aligned table with a separate detail pane.",
+        "Type/content: Compact sans roles; tabular numerals for amounts; medium-weight section labels.",
+        "Interaction: Sticky column headers, explicit row selection and inspectable batch actions."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout",
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "calm-workspace",
+      "name": "Calm workspace",
+      "family": "productive",
+      "domains": [
+        "enterprise",
+        "saas",
+        "collaboration"
+      ],
+      "goal": "Long daily sessions and low visual fatigue",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "warmth": 1,
+        "tonalContrast": 2,
+        "depth": 1,
+        "radius": 2,
+        "motion": 1,
+        "imagery": 0
+      },
+      "composition": "Quiet left navigation; single reading/action column; contextual inspector only when needed",
+      "typography": "Sans body with restrained title jumps and secondary metadata clearly subordinate",
+      "signature": "Inline status, autosave certainty and local rather than global actions",
+      "antiPatterns": [
+        "Equal-weight cards around every field and excessive panel borders"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 6,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#111827",
+        "accent": "#1D4ED8"
+      },
+      "recipe": [
+        "Structure: Quiet left navigation; single reading/action column; contextual inspector only when needed.",
+        "Type/content: Sans body with restrained title jumps and secondary metadata clearly subordinate.",
+        "Interaction: Inline status, autosave certainty and local rather than global actions."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout",
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "developer-utility",
+      "name": "Developer utility",
+      "family": "productive",
+      "domains": [
+        "developer",
+        "saas",
+        "tools"
+      ],
+      "goal": "Fast inspection of code, logs and configuration",
+      "axes": {
+        "density": 3,
+        "expression": 0,
+        "warmth": 0,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Searchable resource rail; split code/details area; collapsible diagnostic output",
+      "typography": "Sans navigation; monospace code/IDs only; distinguish values from labels",
+      "signature": "Copy controls, line references, wrap options and clear destructive configuration boundaries",
+      "antiPatterns": [
+        "All-monospace prose and unbounded horizontal code overflow"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 6,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#111827",
+        "accent": "#1D4ED8"
+      },
+      "recipe": [
+        "Structure: Searchable resource rail; split code/details area; collapsible diagnostic output.",
+        "Type/content: Sans navigation; monospace code/IDs only; distinguish values from labels.",
+        "Interaction: Copy controls, line references, wrap options and clear destructive configuration boundaries."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout",
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    },
+    {
+      "id": "clinical-clarity",
+      "name": "Clinical clarity",
+      "family": "productive",
+      "domains": [
+        "health",
+        "enterprise",
+        "service"
+      ],
+      "goal": "Read and act accurately on consequential records",
+      "axes": {
+        "density": 2,
+        "expression": 0,
+        "warmth": 1,
+        "tonalContrast": 3,
+        "depth": 0,
+        "radius": 1,
+        "motion": 0,
+        "imagery": 0
+      },
+      "composition": "Identity/context band; aligned record sections; separate review/confirmation region",
+      "typography": "Readable body roles; explicit units and timestamp hierarchy; no tiny metadata",
+      "signature": "Text plus status icon, uncertainty labels and correctable review steps",
+      "antiPatterns": [
+        "Decorative severity colors, abbreviated units and hidden record identity"
+      ],
+      "tokens": {
+        "spacePx": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "radiusPx": 6,
+        "bodyPx": 15,
+        "bodyLineHeight": 1.5,
+        "surface": "#F8FAFC",
+        "foreground": "#111827",
+        "accent": "#1D4ED8"
+      },
+      "recipe": [
+        "Structure: Identity/context band; aligned record sections; separate review/confirmation region.",
+        "Type/content: Readable body roles; explicit units and timestamp hierarchy; no tiny metadata.",
+        "Interaction: Text plus status icon, uncertainty labels and correctable review steps."
+      ],
+      "responsive": "Collapse according to decision priority; preserve labels/values/actions, test 320px and open overlays across breakpoints.",
+      "rtl": "Use logical layout and actual Arabic content; isolate mixed IDs; do not impose Latin tracking/case or mirror logos.",
+      "motion": "Motion is optional; provide reduced-motion/static equivalents. Do not hide a task or result behind animation.",
+      "tokenPolicy": "Starting values for new designs only. Map to existing approved semantic tokens first; measure rendered pairs across states/themes.",
+      "sources": [
+        "https://fluent2.microsoft.design/layout",
+        "https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview"
+      ],
+      "avoidDomains": []
+    }
+  ]
+}

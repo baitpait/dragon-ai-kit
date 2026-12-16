@@ -1,0 +1,5 @@
+# Essential offline fallback
+
+If the compiled database or Node SQLite is unavailable, apply existing canonical references selectively and report the retrieval gap. Never open books or fetch source bodies to compensate during ordinary UI work.
+
+Preserve user scope, existing components/tokens and functional contracts. Define the actual task before selecting patterns. Plan content priority, parent/child sizing and states before broad implementation. Keep actions discoverable, feedback synchronized, drafts recoverable and consequential retries safe. Apply current canonical accessibility rules; critical functional/accessibility failures block delivery regardless of a heuristic score. Preserve keyboard/touch/controller equivalents and focus. Check real rendered containment, locales and responsive states; source claims are not runtime passes. Treat brand/psychology preferences as contextual hypotheses. Public discovery excludes private workflows. Use licensed, verified assets or honest fallbacks. Persist a small checkpoint for multi-phase work, then reconcile actual files before resuming.

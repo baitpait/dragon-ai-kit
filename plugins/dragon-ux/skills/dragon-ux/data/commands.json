@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "commands": [
+    {
+      "name": "diagnose",
+      "intent": "diagnose",
+      "readOnly": true,
+      "description": "Find evidence-backed UI problems and their causes",
+      "references": [
+        "design-intelligence.md",
+        "evidence.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "redesign",
+      "intent": "redesign",
+      "readOnly": false,
+      "description": "Redesign the active app from an inferred project brief",
+      "references": [
+        "architecture-flows.md",
+        "alignment.md",
+        "design-intelligence.md",
+        "style-system.md",
+        "product.md",
+        "systems.md",
+        "layout.md",
+        "assets.md",
+        "mobile.md"
+      ],
+      "output": "Scoped implementation and observed verification; explicit approval requests preserved"
+    },
+    {
+      "name": "polish",
+      "intent": "polish",
+      "readOnly": false,
+      "description": "Refine finish without changing information architecture",
+      "references": [
+        "alignment.md",
+        "style-system.md",
+        "layout.md"
+      ],
+      "output": "Scoped implementation and observed verification; explicit approval requests preserved"
+    },
+    {
+      "name": "styles",
+      "intent": "styles",
+      "readOnly": true,
+      "description": "Search style profiles by task and constraints",
+      "references": [
+        "style-system.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "style-detect",
+      "intent": "style-detect",
+      "readOnly": true,
+      "description": "Characterize observed design traits and uncertainty",
+      "references": [
+        "style-system.md",
+        "design-intelligence.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "style-apply",
+      "intent": "style-apply",
+      "readOnly": false,
+      "description": "Adapt a selected profile while preserving brand and behavior",
+      "references": [
+        "style-system.md",
+        "systems.md"
+      ],
+      "output": "Scoped implementation and observed verification; explicit approval requests preserved"
+    },
+    {
+      "name": "style-compare",
+      "intent": "style-compare",
+      "readOnly": true,
+      "description": "Compare style directions for the actual product task",
+      "references": [
+        "style-system.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "design-spec",
+      "intent": "design-spec",
+      "readOnly": true,
+      "description": "Produce an implementation-ready visual and behavior spec",
+      "references": [
+        "design-intelligence.md",
+        "style-system.md",
+        "systems.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "responsive",
+      "intent": "responsive",
+      "readOnly": true,
+      "description": "Audit reflow, long content and overlay behavior",
+      "references": [
+        "input-controls.md",
+        "mobile.md",
+        "layout.md",
+        "accessibility-content.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "review-diff",
+      "intent": "review-diff",
+      "readOnly": true,
+      "description": "Review UI changes and affected shared consumers",
+      "references": [
+        "alignment.md",
+        "design-intelligence.md",
+        "evidence.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "a11y-audit",
+      "intent": "a11y-audit",
+      "readOnly": true,
+      "description": "Audit affected accessibility criteria with bounded evidence",
+      "references": [
+        "accessibility-colors.md",
+        "accessibility-interaction.md",
+        "accessibility-content.md",
+        "evidence.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "flow-audit",
+      "intent": "userflow review",
+      "readOnly": true,
+      "description": "Inspect main, interrupted and recovery paths using safe data",
+      "references": [
+        "architecture-flows.md",
+        "product.md",
+        "writing.md",
+        "evidence.md"
+      ],
+      "output": "Evidence-backed report/proposal; no project edits unless fixes requested"
+    },
+    {
+      "name": "assets",
+      "intent": "assets",
+      "description": "Select licensed icons, brand marks, illustrations and photography for this product",
+      "references": [
+        "assets.md",
+        "style-system.md"
+      ],
+      "readOnly": true,
+      "output": "Context-specific shortlist or findings with evidence, licensing and verification; edits only when requested"
+    },
+    {
+      "name": "mobile-audit",
+      "intent": "check",
+      "description": "Audit mobile behavior, reach, navigation, keyboard and reflow",
+      "references": [
+        "input-controls.md",
+        "mobile.md",
+        "evidence.md"
+      ],
+      "readOnly": true,
+      "output": "Context-specific shortlist or findings with evidence, licensing and verification; edits only when requested"
+    },
+    {
+      "name": "seo",
+      "intent": "seo",
+      "description": "Audit, plan, implement or validate public SEO at component, page, feature or app scope",
+      "references": [
+        "discovery-commands.md",
+        "seo.md",
+        "performance.md"
+      ],
+      "readOnly": true,
+      "output": "Use reference mode/scope contract; report by default, implement only when requested; name evidence and unavailable checks"
+    },
+    {
+      "name": "geo",
+      "intent": "geo",
+      "description": "Audit, plan, implement or validate public AI discovery with provider-specific evidence",
+      "references": [
+        "discovery-commands.md",
+        "geo.md",
+        "evidence.md"
+      ],
+      "readOnly": true,
+      "output": "Use reference mode/scope contract; report by default, implement only when requested; name evidence and unavailable checks"
+    },
+    {
+      "name": "ia",
+      "intent": "ia",
+      "description": "Generate, review, improve or document task, feature, role or app information architecture",
+      "references": [
+        "architecture-flows.md",
+        "product.md"
+      ],
+      "readOnly": true,
+      "output": "Use reference mode/scope contract; report by default, implement only when requested; name evidence and unavailable checks"
+    },
+    {
+      "name": "userflow",
+      "intent": "userflow",
+      "description": "Generate, review, improve or safely test scoped user flows and recovery paths",
+      "references": [
+        "architecture-flows.md",
+        "writing.md",
+        "evidence.md"
+      ],
+      "readOnly": true,
+      "output": "Use reference mode/scope contract; report by default, implement only when requested; name evidence and unavailable checks"
+    },
+    {
+      "name": "setup",
+      "intent": "setup",
+      "description": "Enable the compact Dragon UX gate in scoped project instructions when requested",
+      "references": [
+        "continuous.md"
+      ],
+      "readOnly": true,
+      "output": "Use reference mode/scope contract; report by default, implement only when requested; name evidence and unavailable checks"
+    },
+    {
+      "name": "fonts",
+      "intent": "fonts",
+      "description": "Select or audit context-fitting typography, scripts, font loading and fallback",
+      "references": [
+        "fonts.md",
+        "alignment.md"
+      ],
+      "readOnly": true,
+      "output": "Contextual recommendation/audit; implement only when requested; report fonts/motion actually verified and unavailable evidence"
+    },
+    {
+      "name": "motion",
+      "intent": "motion",
+      "description": "Evaluate motion purpose and implementation, including a justified static alternative",
+      "references": [
+        "motion.md",
+        "accessibility-content.md"
+      ],
+      "readOnly": true,
+      "output": "Contextual recommendation/audit; implement only when requested; report fonts/motion actually verified and unavailable evidence"
+    },
+    {
+      "name": "palette",
+      "intent": "palette",
+      "description": "Choose or review product-specific colors, semantic roles and visual proportions with accessibility checks",
+      "references": [
+        "color-direction.md",
+        "accessibility-colors.md",
+        "systems.md"
+      ],
+      "readOnly": true,
+      "output": "Contextual direction and role/pair matrix; report by default, scoped edits when requested; no claimed universal best palette"
+    },
+    {
+      "name": "design",
+      "intent": "design",
+      "description": "Design components pages and systems using scoped compiled decisions",
+      "readOnly": false,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "ux",
+      "intent": "ux",
+      "description": "Plan IA user flows and writing with task role or feature scope",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "knowledge",
+      "intent": "knowledge",
+      "description": "Retrieve compact offline attributed design rules and alternatives",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "plan",
+      "intent": "plan",
+      "description": "Plan layout states shared components and phased migrations",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "audit",
+      "intent": "audit",
+      "description": "Audit scoped UI with quick deep and bounded safe or review fix modes",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "resume",
+      "intent": "resume",
+      "description": "Reconcile project checkpoints with actual files before continuing",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "status",
+      "intent": "status",
+      "description": "Report concise persisted design progress and discrepancies",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    },
+    {
+      "name": "illustrations",
+      "intent": "illustrations",
+      "description": "Search verify add recolor or audit scoped illustration assets",
+      "readOnly": true,
+      "references": [
+        "compiled-workflows.md"
+      ],
+      "output": "Follow explicit mode/scope and evidence limits; preserve existing conventions and authorization"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "component version 1",
+  "type": "object",
+  "required": [
+    "id",
+    "intent",
+    "use",
+    "avoid",
+    "anatomy",
+    "states",
+    "interaction",
+    "responsive",
+    "accessibility",
+    "writing",
+    "visual",
+    "tests",
+    "coverage"
+  ],
+  "properties": {
+    "id": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "intent": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "use": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "avoid": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "anatomy": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "states": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "interaction": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "responsive": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "accessibility": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "writing": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "visual": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "tests": {
+      "description": "See compiled manifest/schema version 1"
+    },
+    "coverage": {
+      "description": "See compiled manifest/schema version 1"
+    }
+  }
+}
