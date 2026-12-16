@@ -8,14 +8,11 @@
       "name": "Bait Pait house identity",
       "family": "brand",
       "domains": [
-        "enterprise",
-        "commerce",
-        "saas",
-        "operations",
-        "arabic",
-        "bait-pait"
+        "bait-pait",
+        "company-website",
+        "company-documents"
       ],
-      "goal": "Bait Pait products and client systems that should carry the company identity: Arabic-first, clear and trustworthy",
+      "goal": "Bait Pait's own company materials only (company website, offers, invoices, internal tools). Every product and client project has its own identity",
       "axes": {
         "density": 2,
         "expression": 1,
@@ -62,13 +59,13 @@
       "responsive": "Mobile first at 360px; keep the primary action reachable; tables become stacked rows with label-value pairs; test 320px.",
       "rtl": "Arabic is the primary direction: logical properties, isolated LTR values (phones, invoice numbers, emails), Levantine month names, no mirrored logo.",
       "motion": "Short, functional transitions (150-200ms) for state changes only; honor reduced motion.",
-      "tokenPolicy": "Use for Bait Pait's own products and for clients who chose the house identity. For a client with its own identity, map that identity first and use this only for structure. Measure contrast of every rendered pair.",
+      "tokenPolicy": "Only for Bait Pait company materials. Never the default for a product or a client project: every project, including Bait Pait's own products, gets its own identity through design/identity.md. Measure contrast of every rendered pair.",
       "sources": [
         "Bait Pait company identity (purple #5b1a8a, Cairo)",
         "https://fonts.google.com/specimen/Cairo"
       ],
       "avoidDomains": [
-        "clients with their own brand"
+        "any product or client project with its own identity"
       ]
     }
   ]

@@ -393,14 +393,11 @@
       "family": "brand",
       "file": "brand.json",
       "domains": [
-        "enterprise",
-        "commerce",
-        "saas",
-        "operations",
-        "arabic",
-        "bait-pait"
+        "bait-pait",
+        "company-website",
+        "company-documents"
       ],
-      "goal": "Bait Pait products and client systems that should carry the company identity: Arabic-first, clear and trustworthy"
+      "goal": "Bait Pait's own company materials only (company website, offers, invoices, internal tools). Every product and client project has its own identity"
     }
   ]
 }
