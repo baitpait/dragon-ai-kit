@@ -8,7 +8,7 @@
 | --- | --- |
 | `RUN.md` | **الملف الواحد للوكيل:** آلية العمل كاملة |
 | `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory، inputs-messages) |
-| `prompts/` | البرومتات العامة 00–25 (من البداية للصيانة والأعطال والدروس) |
+| `prompts/` | البرومتات العامة 00–26 (من البداية للصيانة والأعطال والدروس) |
 | `commands/` | أوامر الـ Plugin (`/dragon:...`) |
 | `new-project/` | بناء مشروع جديد من الصفر (المراحل، والقوالب، واختيار اللغة وقاعدة البيانات) |
 | `security-intel/` | التهديدات، والفحص حسب اللغة، ووكيل تحديث الأخبار |
@@ -16,7 +16,7 @@
 | `ai-kits/mcp-and-agent/` | أمان MCP ووكلاء الذكاء الاصطناعي: المتطلبات، والهجمات، والفحص، والتصليح |
 | `plugins/dragon-ux/` | إضافة Dragon UX: تصميم وفحص الواجهة وتجربة المستخدم |
 | `kits/arabic-ux/` | حزمة العربي والرسائل الجاهزة: رسائل، وترجمة Laravel، وأدوات الهاتف والبحث بالعربي، واختبارات |
-| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة بأمر واحد، و `screenshots.mjs` صور حقيقية للشاشات |
+| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة، و `screenshots.mjs` صور الشاشات، و `check-findings.py` فحص وضوح التقرير |
 | `tests/` | اختبارات الحارس والذاكرة ونظافة الريبو |
 | `hooks/` | الحراس: الأمان، والذاكرة التلقائية، والاختبارات |
 | `.claude-plugin/` | تعريف الـ Plugin والـ marketplace (الريبو كله هو الـ Plugin) |

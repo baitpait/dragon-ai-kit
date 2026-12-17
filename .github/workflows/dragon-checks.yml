@@ -21,6 +21,8 @@ jobs:
         run: bash tests/memory-test.sh
       - name: Isolated test database script tests (stubbed docker)
         run: bash tests/testdb-test.sh
+      - name: Report clarity checker tests
+        run: bash tests/findings-checker-test.sh
       - name: Screenshot tool safety (local or staging only)
         run: |
           node --check tools/screenshots.mjs
@@ -35,7 +37,7 @@ jobs:
       - name: Scripts parse
         run: |
           for f in hooks/*.sh tests/*.sh tools/*.sh; do bash -n "$f"; done
-          python3 -m py_compile hooks/memory-archive.py
+          python3 -m py_compile hooks/memory-archive.py tools/check-findings.py
           for f in plugins/dragon-ux/skills/dragon-ux/scripts/*.mjs; do node --check "$f"; done
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2

@@ -84,6 +84,7 @@ From the idea to production and back: every release is reviewed, checked after d
 | A safe test database | `tools/test-db.sh up` → `check` → `env` |
 | Real screenshots as evidence | `/dragon:screenshots` (`tools/screenshots.mjs`) |
 | Try Dragon on a real project | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
+| Check a report is clear enough to fix from, without re-auditing | `python3 tools/check-findings.py ~/dragon-reports/<project>` · complete it with [`prompts/26-complete-report.md`](prompts/26-complete-report.md) |
 | UI and UX review or redesign | `/dragon-ux:audit`, `/dragon-ux:flow-audit`, `/dragon-ux:redesign` ([Dragon UX](plugins/dragon-ux)) |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
@@ -299,6 +300,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | قاعدة بيانات تجريبية آمنة | `tools/test-db.sh up` ثم `check` ثم `env` |
 | صور حقيقية للشاشات كدليل | `/dragon:screenshots` |
 | تجربة Dragon على مشروع حقيقي | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
+| تأكد إنه التقرير واضح لدرجة إنه ما بدّه فحص ثاني | `python3 tools/check-findings.py ~/dragon-reports/<المشروع>`، وكمّله بـ [`prompts/26-complete-report.md`](prompts/26-complete-report.md) |
 | فحص الواجهة أو إعادة تصميمها | `/dragon-ux:audit` و `/dragon-ux:flow-audit` و `/dragon-ux:redesign` |
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (17 مجال) |
 | مشروع جديد | `/dragon:new-project` |
