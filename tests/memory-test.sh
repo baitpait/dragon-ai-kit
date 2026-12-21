@@ -39,6 +39,12 @@ grep -q "صلّح الفاتورة" "$W/out" && ok || bad "now.md لازم ين�
 grep -q "الفهرس" "$W/out" && ok || bad "INDEX.md لازم ينعرض"
 run start session_id=s2 cwd="$P" source=compact >/dev/null; grep -q "انختصرت" "$W/out" && ok || bad "بعد الاختصار لازم ينبّه"
 
+echo "== شجرة الذاكرة والشغل المقطوع"
+mkdir -p "$P/docs/ai/delivery"; echo "# التسليمات" > "$P/docs/ai/delivery/README.md"; echo "باقي: الدفعة" > "$P/docs/ai/delivery/_progress.md"
+run start session_id=s2b cwd="$P" source=startup >/dev/null
+grep -q "شجرة ذاكرة" "$W/out" && ok || bad "لازم ينبّه على شجرة الذاكرة"
+grep -q "docs/ai/delivery/_progress.md" "$W/out" && ok || bad "لازم يعرض الشغل المقطوع"
+
 echo "== جلسة بدون تعديل ← ما في منع"
 run start session_id=s3 cwd="$P" source=startup >/dev/null
 [ "$(run check session_id=s3 cwd="$P")" = 0 ] && ok || bad "بدون تعديلات لازم يسمح"

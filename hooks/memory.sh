@@ -62,6 +62,11 @@ start)
   else
     echo "ما في ذاكرة لهالمشروع لسا. أنشئها هلأ بدون ما تسأل: انسخ القوالب من $templates/ إلى docs/memory/ وعبّيها من المشروع (README، وتاريخ Git، والكود)."
   fi
+  if [ -d "$dir/docs/ai" ]; then
+    echo "🌳 المشروع فيه شجرة ذاكرة (docs/ai/): قبل أي تعديل على قسم، اقرأ docs/ai/<القسم>/README.md واحكي شو قرأت."
+    prog="$(find "$dir/docs/ai" -name _progress.md 2>/dev/null | sed "s|^$dir/||" | head -n 10)"
+    [ -n "$prog" ] && { echo "⏸️ شغل مقطوع، اقرأه قبل ما تكمّل:"; echo "$prog" | sed 's/^/  - /'; }
+  fi
   cat <<EOF
 قواعد التوثيق التلقائي (إجبارية، بدون ما حدا يطلب):
 - وثّق **وانت شغّال**، مش بالآخر: أي قرار ← decisions.md، أي تعديل ← changes.md، أي خطأ وسببه ← lessons.md، أي مشكلة لسا مفتوحة ← known-issues.md، أي ملف أو جزء مهم ← map.md.

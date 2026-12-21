@@ -7,7 +7,7 @@
 | المجلد | شو فيه |
 | --- | --- |
 | `RUN.md` | **الملف الواحد للوكيل:** آلية العمل كاملة |
-| `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory، inputs-messages) |
+| `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory، inputs-messages، intent-to-acceptance) |
 | `prompts/` | البرومتات العامة 00–26 (من البداية للصيانة والأعطال والدروس) |
 | `commands/` | أوامر الـ Plugin (`/dragon:...`) |
 | `new-project/` | بناء مشروع جديد من الصفر (المراحل، والقوالب، واختيار اللغة وقاعدة البيانات) |
@@ -16,7 +16,7 @@
 | `ai-kits/mcp-and-agent/` | أمان MCP ووكلاء الذكاء الاصطناعي: المتطلبات، والهجمات، والفحص، والتصليح |
 | `plugins/dragon-ux/` | إضافة Dragon UX: تصميم وفحص الواجهة وتجربة المستخدم |
 | `kits/arabic-ux/` | حزمة العربي والرسائل الجاهزة: رسائل، وترجمة Laravel، وأدوات الهاتف والبحث بالعربي، واختبارات |
-| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة، و `screenshots.mjs` صور الشاشات، و `check-findings.py` فحص وضوح التقرير |
+| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة، و `screenshots.mjs` صور الشاشات، و `check-findings.py` فحص وضوح التقرير، و `quick-check.sh` الفحص السريع |
 | `tests/` | اختبارات الحارس والذاكرة ونظافة الريبو |
 | `hooks/` | الحراس: الأمان، والذاكرة التلقائية، والاختبارات |
 | `.claude-plugin/` | تعريف الـ Plugin والـ marketplace (الريبو كله هو الـ Plugin) |
@@ -28,6 +28,7 @@
 - قبل أي أمر بيلمس قاعدة بيانات: تأكد إنها تجريبية واكتب اسمها وسيرفرها. ممنوع `root`، وممنوع تنشئ أو تحذف قاعدة على السيرفر الأساسي. واعرض قائمة القواعد قبل أول تشغيل، وإذا ظهرت قاعدة مش تجريبية وقّف فورًا (RUN.md قسم 1b، و `security-intel/database-safety.md`).
 - ممنوع طباعة أو حفظ أي سر أو مفتاح.
 - ممنوع commit أو push أو تثبيت أدوات بدون طلب.
+- **الوكيل ما بيرفع على الإنتاج.** بيجهّز الملفات وطريقة الرجوع وسجل الرفع، والإنسان بيرفع. و«مصلّح» بس بعد إعادة الفحص.
 - **التوثيق تلقائي وكامل بدون ما حدا يطلب** بـ `docs/memory/` (مهارة `project-memory`)، وهو الاستثناء الوحيد من موافقة المجلد المحمي. والمحادثات بتتأرشف لحالها برّا المشروع.
 - التقارير برّا المشاريع وبرّا الريبو: `~/dragon-reports/<اسم-المشروع>/`. وما بتنرفع على أي ريبو عام أبدًا (فيها تفاصيل ثغرات).
 - هالريبو **عام**: ممنوع يضاف عليه أي اسم زبون، أو تفاصيل مشروع حقيقي، أو ثغرة بمشروع.
