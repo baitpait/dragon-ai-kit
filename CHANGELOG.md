@@ -6,6 +6,11 @@ Every release bumps `version` in both manifests; without a new version number, i
 
 لتحديث الإضافة عندك · To update: `/plugin marketplace update baitpait`
 
+## [1.12.1] - 2026-12-21
+- **أدوات فحص شجرة الذاكرة** (`tools/rct.py` و `tools/doc_graph.py`، Python بس): مين بيحكي عن ملف قبل تعديله (`refs`)، والتوثيق اللي بيذكر كود انحذف (`verify`)، والملفات اللي ما حدا بيوصلها (`orphans`)، والتوثيق اللي صار قديم (`stale`)، والكود بدون توثيق (`undocumented`)، ورسمة الشجرة. ومعها اختباراتها.
+- الرسمة بتنكتب بمجلد المشروع (`docs/ai/`)، مش بمجلد Dragon.
+- التصليح بيستعمل `refs` قبل التعديل و `verify` بعده، إذا المشروع فيه شجرة.
+
 ## [1.12.0] - 2026-12-21
 - **اختيار الفحص** (`/dragon:check`): كامل، أو مجالات معيّنة (`security`، `money`، `ui`، `inputs`، `mobile`، `ai`، `performance`، `ops`، `tests`)، أو جزء من المشروع، أو تعديل معيّن، أو **الفرق من آخر فحص** (`diff`). بدون كلمة بيسألك.
 - **3 مستويات:** سريع (الأدوات لحالها بـ `tools/quick-check.sh`)، وعادي، وعميق.

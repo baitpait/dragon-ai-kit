@@ -21,6 +21,10 @@ jobs:
         run: bash tests/memory-test.sh
       - name: Isolated test database script tests (stubbed docker)
         run: bash tests/testdb-test.sh
+      - name: Memory tree tools tests (rct, doc_graph)
+        run: |
+          python3 -I tests/test_doc_graph.py
+          python3 -I tests/test_rct.py
       - name: Quick check tool tests
         run: bash tests/quick-check-test.sh
       - name: Report clarity checker tests

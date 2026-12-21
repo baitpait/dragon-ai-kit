@@ -10,7 +10,7 @@
       "name": "dragon",
       "source": "./",
       "description": "From idea to production with AI coding agents: guided start, project lifecycle, production checks, AI/MCP security, Arabic RTL, safety guards.",
-      "version": "1.12.0"
+      "version": "1.12.1"
     },
     {
       "name": "dragon-ux",

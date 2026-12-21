@@ -16,7 +16,7 @@
 | `ai-kits/mcp-and-agent/` | أمان MCP ووكلاء الذكاء الاصطناعي: المتطلبات، والهجمات، والفحص، والتصليح |
 | `plugins/dragon-ux/` | إضافة Dragon UX: تصميم وفحص الواجهة وتجربة المستخدم |
 | `kits/arabic-ux/` | حزمة العربي والرسائل الجاهزة: رسائل، وترجمة Laravel، وأدوات الهاتف والبحث بالعربي، واختبارات |
-| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة، و `screenshots.mjs` صور الشاشات، و `check-findings.py` فحص وضوح التقرير، و `quick-check.sh` الفحص السريع |
+| `tools/` | `test-db.sh` قاعدة بيانات تجريبية معزولة، و `screenshots.mjs` صور الشاشات، و `check-findings.py` فحص وضوح التقرير، و `quick-check.sh` الفحص السريع، و `rct.py` و `doc_graph.py` فحص شجرة الذاكرة |
 | `tests/` | اختبارات الحارس والذاكرة ونظافة الريبو |
 | `hooks/` | الحراس: الأمان، والذاكرة التلقائية، والاختبارات |
 | `.claude-plugin/` | تعريف الـ Plugin والـ marketplace (الريبو كله هو الـ Plugin) |
