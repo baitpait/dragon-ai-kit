@@ -138,11 +138,7 @@ AI agents have wiped real databases, including at well-known companies, and we h
 /plugin install dragon-ux@baitpait   # optional: UI and UX design and review
 ```
 
-Restart Claude Code, open your project, and run:
-
-```
-/dragon:start
-```
+Restart Claude Code, open your project, and **just say what you want** in your own words ("check this project", "I want to start a new project", "fix the red issues"). Dragon asks you a few questions with clickable choices, the recommended one first. **No commands to remember.** (Power users: `/dragon:start`, `/dragon:check security`, and the rest are still there.)
 
 **Or let any agent run it** without installing anything:
 
@@ -273,7 +269,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 /plugin install dragon-ux@baitpait   # اختياري: تصميم وفحص الواجهة وتجربة المستخدم
 ```
 
-سكّر Claude Code وافتحه، وبعدين بأي مشروع اكتب: `/dragon:start`
+سكّر Claude Code وافتحه من مجلد المشروع، و**احكي شو بدك بكلامك**: «افحصلي هالمشروع»، «بدي أبلّش مشروع جديد»، «صلّح المشاكل الحمرا». Dragon بيسألك كم سؤال **بخيارات بتضغط عليها**، والمقترح أول. **ما في أوامر لازم تحفظها.** (واللي بيحب الأوامر: `/dragon:start` و `/dragon:check security` وغيرهم لسا موجودين.)
 
 **أو بدون تركيب:** احكي لأي وكيل:
 
@@ -283,7 +279,7 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 
 ## شو بيعمل Dragon؟
 
-بيسألك سؤالين: **شو نوع الشغل؟** (مشروع جديد، فحص مشروع موجود، تصليح بعد فحص، ميزة أو خطأ أو صيانة)، و**شو بالمشروع؟** (ذكاء اصطناعي، وكيل، MCP، مصاري، عدة زباين، موبايل). وكثير منها بيكتشفه لحاله. وعلى أساس الجواب بيعطيك مسار واضح، وبيستنى موافقتك قبل كل خطوة مهمة.
+بيسألك بخيارات: **شو بدك تعمل؟** (فحص مشروع، تصليح أو ميزة، مشروع جديد، استلام صيانة)، و**شو بالمشروع؟** (ذكاء اصطناعي، وكيل، MCP، مصاري، عدة زباين، موبايل). وكثير منها بيكتشفه لحاله. وعلى أساس الجواب بيعطيك مسار واضح، وبيستنى موافقتك قبل كل خطوة مهمة.
 
 ## الدائرة كاملة
 

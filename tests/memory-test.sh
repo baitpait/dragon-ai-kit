@@ -20,6 +20,7 @@ echo "== بداية الجلسة بدون ذاكرة"
 [ "$(run start session_id=s1 cwd="$P" source=startup)" = 0 ] && ok || bad "start لازم يرجع 0"
 grep -q "أنشئها هلأ بدون ما تسأل" "$W/out" && ok || bad "لازم يطلب إنشاء الذاكرة"
 grep -q "new-project/templates/memory" "$W/out" && ok || bad "لازم يدل على القوالب"
+grep -q "AskUserQuestion" "$W/out" && ok || bad "لازم يذكّر الوكيل يسأل بالخيارات"
 
 echo "== تعديل بدون توثيق ← ممنوع يخلّص"
 sleep 1; echo "change" >> "$P/app/Order.php"

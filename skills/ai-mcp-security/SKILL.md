@@ -41,3 +41,6 @@ description: Security rules for the platform's staff MCP server (one employee ma
 
 ## Production AI engine rule
 Never use a coding agent (Cursor, Claude Code, Codex or any agent with tools, file or shell access) as the engine that serves customers. Customer-facing AI is a plain API call with no tools, through one `ai-provider` layer. If tools are truly needed: an isolated sandbox, `tools` explicitly empty or allow-listed, and an environment allow-list instead of the full environment.
+
+## طريقة السؤال
+أي سؤال للمستخدم أو بوابة موافقة: **بأداة الأسئلة (AskUserQuestion)**، من سؤال لـ 4 بالمرة، ولكل سؤال من 2 لـ 4 خيارات قصيرة من المشروع نفسه، والمقترح أول. ما تطلب منه يكتب أوامر. وإذا الأداة مش متوفرة، قائمة مرقّمة.
