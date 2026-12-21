@@ -49,14 +49,49 @@ show() { # show <file> <title> : عرض ملف بحد أقصى
   echo
 }
 
+version_of() { # version_of <plugin.json>
+  sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' "$1" 2>/dev/null | head -n1
+}
+
+check_version() {
+  mine="$(version_of "$plugin_root/.claude-plugin/plugin.json")"
+  [ -n "$mine" ] || return 0
+  echo "🐉 Dragon $mine"
+  [ "${DRAGON_NO_UPDATE_CHECK:-0}" = "1" ] && return 0
+  cache_dir="$HOME/.dragon"; cache="$cache_dir/latest-version"
+  if [ ! -s "$cache" ] || [ -n "$(find "$cache" -mtime +0 2>/dev/null)" ]; then
+    mkdir -p "$cache_dir" 2>/dev/null
+    url="${DRAGON_LATEST_URL:-https://raw.githubusercontent.com/baitpait/dragon-ai-kit/main/.claude-plugin/plugin.json}"
+    latest_json="$(curl -fsS --max-time 3 "$url" 2>/dev/null)"
+    latest="$(printf '%s' "$latest_json" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9.]*\)".*/\1/p' | head -n1)"
+    [ -n "$latest" ] && printf '%s\n' "$latest" > "$cache"
+  fi
+  latest="$(cat "$cache" 2>/dev/null)"
+  [ -n "$latest" ] || return 0
+  if [ "$latest" != "$mine" ] && [ "$(printf '%s\n%s\n' "$mine" "$latest" | sort -V | tail -n1)" = "$latest" ]; then
+    echo "⬆️ Dragon قديم عندك: $mine، والأحدث $latest. **احكي هالسطر للمستخدم بأول ردّك** واسأله يحدّث بالخيارات: /plugin marketplace update baitpait (أو: cd ~/dragon-ai-kit && git pull)، وبعدين يسكّر Claude Code ويفتحه."
+  fi
+}
+
 case "$mode" in
 start)
   touch "$marker" 2>/dev/null
   source="$(field source)"
+  check_version
   echo "🧠 ذاكرة Dragon لمشروع «$project»"
   if [ -d "$mem" ]; then
     show "$mem/INDEX.md" "الفهرس"
     show "$mem/now.md" "وين وصلنا"
+    if [ -f "$mem/now.md" ]; then
+      newer="$(find "$dir/docs" "$dir/CLAUDE.md" \( -path "$mem" -o -name doc_graph.md \) -prune -o -type f -newer "$mem/now.md" -print 2>/dev/null | head -n 3)"
+      if [ -n "$newer" ]; then
+        echo "⚠️ الذاكرة متأخرة: «وين وصلنا» (now.md) أقدم من ملفات تعدّلت بعده:"
+        echo "$newer" | sed "s|^$dir/|  - |"
+        echo "   حدّث now.md أول، قبل أي شغل جديد، واحكي للمستخدم إنها كانت متأخرة."
+      fi
+    fi
+    nsess="$(ls -1 "$mem/sessions" 2>/dev/null | grep -vc '^TEMPLATE.md$')"
+    [ "${nsess:-0}" = "0" ] && echo "⚠️ ما في ولا ملخص جلسة بـ docs/memory/sessions/. اكتب ملخص هالجلسة بآخرها."
     last="$(ls -1 "$mem/sessions" 2>/dev/null | sort | tail -n1)"
     [ -n "$last" ] && show "$mem/sessions/$last" "آخر جلسة"
   else

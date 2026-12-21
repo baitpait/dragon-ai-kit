@@ -10,6 +10,8 @@ bad() { fail=$((fail+1)); echo "❌ $1"; }
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 export TMPDIR="$W/tmp"; mkdir -p "$TMPDIR"
 export DRAGON_REPORTS="$W/reports"
+export HOME="$W/home"; mkdir -p "$HOME"
+export DRAGON_LATEST_URL="file://$W/latest.json"; echo '{"version": "0.0.1"}' > "$W/latest.json"
 unset CLAUDE_PROJECT_DIR CLAUDE_PLUGIN_ROOT
 
 P="$W/shop"; mkdir -p "$P/app"; echo "<?php" > "$P/app/Order.php"
@@ -45,6 +47,30 @@ mkdir -p "$P/docs/ai/delivery"; echo "# التسليمات" > "$P/docs/ai/delive
 run start session_id=s2b cwd="$P" source=startup >/dev/null
 grep -q "شجرة ذاكرة" "$W/out" && ok || bad "لازم ينبّه على شجرة الذاكرة"
 grep -q "docs/ai/delivery/_progress.md" "$W/out" && ok || bad "لازم يعرض الشغل المقطوع"
+
+echo "== الذاكرة المتأخرة"
+sleep 1; echo "# مواصفات" > "$P/docs/SPEC.md"
+run start session_id=s2c cwd="$P" source=startup >/dev/null
+grep -q "الذاكرة متأخرة" "$W/out" && ok || bad "لازم ينبّه إذا now.md أقدم من ملفات docs"
+grep -q "docs/SPEC.md" "$W/out" && ok || bad "لازم يذكر الملف الأحدث"
+grep -q "ما في ولا ملخص جلسة" "$W/out" && ok || bad "لازم ينبّه إذا ما في ملخص جلسات"
+sleep 1; echo "- تحديث" >> "$P/docs/memory/now.md"; echo "# جلسة" > "$P/docs/memory/sessions/2026-12-21-x.md"
+run start session_id=s2d cwd="$P" source=startup >/dev/null
+grep -q "الذاكرة متأخرة" "$W/out" && bad "بعد التحديث ما لازم ينبّه" || ok
+grep -q "ما في ولا ملخص جلسة" "$W/out" && bad "في ملخص جلسة، ما لازم ينبّه" || ok
+
+echo "== فحص الإصدار"
+v="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9.]*\)".*/\1/p' "$ROOT/.claude-plugin/plugin.json" | head -n1)"
+grep -q "Dragon $v" "$W/out" && ok || bad "لازم يطبع الإصدار الحالي"
+grep -q "Dragon قديم" "$W/out" && bad "الأحدث أقدم من الحالي، ما لازم ينبّه" || ok
+rm -f "$HOME/.dragon/latest-version"; echo '{"version": "99.0.0"}' > "$W/latest.json"
+run start session_id=s2e cwd="$P" source=startup >/dev/null
+grep -q "Dragon قديم عندك: $v، والأحدث 99.0.0" "$W/out" && ok || bad "لازم ينبّه لما في إصدار أحدث"
+echo '{"version": "100.0.0"}' > "$W/latest.json"
+run start session_id=s2f cwd="$P" source=startup >/dev/null
+grep -q "99.0.0" "$W/out" && ok || bad "لازم يستعمل الكاش ليوم (ما يفحص كل جلسة)"
+DRAGON_NO_UPDATE_CHECK=1 bash "$HOOK" start < <(j session_id=s2g cwd="$P" source=startup) > "$W/out" 2>/dev/null
+grep -q "Dragon قديم" "$W/out" && bad "DRAGON_NO_UPDATE_CHECK=1 لازم يوقف الفحص" || ok
 
 echo "== جلسة بدون تعديل ← ما في منع"
 run start session_id=s3 cwd="$P" source=startup >/dev/null

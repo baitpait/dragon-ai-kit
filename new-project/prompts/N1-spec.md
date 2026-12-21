@@ -8,6 +8,7 @@
 
 المدخلات:
 - docs/PROJECT-BRIEF.md (صفحة الفكرة من المالك)
+- docs/RESEARCH.md (بحث السوق والقوانين، المرحلة 0b). إذا مش موجود، اعمله أول
 - docs/owner-decisions.md إذا موجود
 
 الخطوات:

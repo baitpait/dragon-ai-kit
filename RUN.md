@@ -136,7 +136,8 @@
 | # | المرحلة | البرومت | البوابة ✋ |
 | --- | --- | --- | --- |
 | 0 | جمع الفكرة (سؤال سؤال) ← `docs/PROJECT-BRIEF.md` | قالب `templates/PROJECT-BRIEF.md` | موافقة على الفكرة |
-| 1 | المواصفات ← `docs/SPEC.md` | `prompts/N1-spec.md` | ما في سؤال مفتوح |
+| 0b | **بحث السوق والقوانين والمنافسين (إجباري، بدون طلب)** ← `docs/RESEARCH.md` | قالب `templates/RESEARCH-template.md` | كل قسم إله مصادر، والخلاصة معروضة |
+| 1 | المواصفات ← `docs/SPEC.md`، **ومعها الحجم بالأرقام** (ساعات وشهور لكل دفعة، وخيارين للمالك) | `prompts/N1-spec.md` | ما في سؤال مفتوح، والمالك اختار الحجم بالأرقام |
 | 1b | اختيار اللغة وقاعدة البيانات ← ADR | `prompts/N1b-stack.md` + `stack-selection.md` | جدول أوزان + موافقة |
 | 2 | التصميم وخريطة المخاطر | `prompts/N2-architecture.md` | كل خطر إله حماية واختبار |
 | 3 | الأساس الآمن على staging، بدون ميزات | `prompts/N3-foundation.md` | `production-ready` ✅ أو 🟡 بس |
