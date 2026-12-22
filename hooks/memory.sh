@@ -97,6 +97,9 @@ start)
   else
     echo "ما في ذاكرة لهالمشروع لسا. أنشئها هلأ بدون ما تسأل: انسخ القوالب من $templates/ إلى docs/memory/ وعبّيها من المشروع (README، وتاريخ Git، والكود)."
   fi
+  if [ -n "$dir" ] && [ -d "$dir" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ] && ! git -C "$dir" rev-parse --git-dir >/dev/null 2>&1; then
+    echo "⚠️ المشروع مش على Git: ما في سجل للتعديلات ولا رجوع. احكي للمستخدم، وقبل أي تعديل اقترح ريبو خاص بموافقته (RUN.md القسم 1، البند 6)."
+  fi
   if [ -d "$dir/docs/ai" ]; then
     echo "🌳 المشروع فيه شجرة ذاكرة (docs/ai/): قبل أي تعديل على قسم، اقرأ docs/ai/<القسم>/README.md واحكي شو قرأت."
     prog="$(find "$dir/docs/ai" -name _progress.md 2>/dev/null | sed "s|^$dir/||" | head -n 10)"

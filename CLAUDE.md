@@ -8,7 +8,8 @@
 | --- | --- |
 | `RUN.md` | **الملف الواحد للوكيل:** آلية العمل كاملة |
 | `skills/` | المهارات (dragon-start، project-lifecycle، qa، ai-mcp-security، production-ready، scenario-testing، clean-code-standards، arabic-rtl-ui، design-identity، monthly-maintenance، client-handover، project-memory، inputs-messages، intent-to-acceptance) |
-| `prompts/` | البرومتات العامة 00–26 (من البداية للصيانة والأعطال والدروس) |
+| `prompts/` | البرومتات العامة 00–29 (من البداية للصيانة والأعطال والدروس، وفحص جزء، وخطة علاج، وتغيير الهوية) |
+| `checklists/domains/` | حزم المجالات حسب نوع المشروع (توزيع وتوصيل، متجر، منصة بائعين، نقاط بيع ومحاسبة، حجوزات، محافظ ودفع، عام) |
 | `commands/` | أوامر الـ Plugin (`/dragon:...`) |
 | `new-project/` | بناء مشروع جديد من الصفر (المراحل، والقوالب، واختيار اللغة وقاعدة البيانات) |
 | `security-intel/` | التهديدات، والفحص حسب اللغة، ووكيل تحديث الأخبار |

@@ -23,6 +23,9 @@ echo "== بداية الجلسة بدون ذاكرة"
 grep -q "أنشئها هلأ بدون ما تسأل" "$W/out" && ok || bad "لازم يطلب إنشاء الذاكرة"
 grep -q "new-project/templates/memory" "$W/out" && ok || bad "لازم يدل على القوالب"
 grep -q "AskUserQuestion" "$W/out" && ok || bad "لازم يذكّر الوكيل يسأل بالخيارات"
+grep -q "مش على Git" "$W/out" && ok || bad "مشروع بدون Git لازم ينبّه"
+G="$W/withgit"; mkdir -p "$G"; echo x > "$G/a.txt"; git -C "$G" init -q 2>/dev/null
+run start session_id=sg cwd="$G" source=startup >/dev/null; grep -q "مش على Git" "$W/out" && bad "مشروع على Git ما لازم ينبّه" || ok
 
 echo "== تعديل بدون توثيق ← ممنوع يخلّص"
 sleep 1; echo "change" >> "$P/app/Order.php"

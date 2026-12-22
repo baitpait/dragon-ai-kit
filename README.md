@@ -87,6 +87,9 @@ From the idea to production and back: every release is reviewed, checked after d
 | Real screenshots as evidence | `/dragon:screenshots` (`tools/screenshots.mjs`) |
 | Try Dragon on a real project | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
 | Check a report is clear enough to fix from, without re-auditing | `python3 tools/check-findings.py ~/dragon-reports/<project>` · complete it with [`prompts/26-complete-report.md`](prompts/26-complete-report.md) |
+| Check one part of a big project on every surface (server, admin panels, website, each mobile app), with a domain pack picked from the project | `/dragon:check <part>` · [`prompts/27-part-check.md`](prompts/27-part-check.md) · [`checklists/domains/`](checklists/domains) |
+| Remediation plan after a check (Git first, emergency steps if live, purchased script or not, root causes, phases in hours) | `/dragon:fix-plan` · [`prompts/28-fix-plan.md`](prompts/28-fix-plan.md) |
+| White label: remove the old brand from everything users see, without touching internal code, licensing or app IDs | `/dragon:white-label` · [`prompts/29-white-label.md`](prompts/29-white-label.md) |
 | UI and UX review or redesign | `/dragon-ux:audit`, `/dragon-ux:flow-audit`, `/dragon-ux:redesign` ([Dragon UX](plugins/dragon-ux)) |
 | Before launch, or once a month | `/dragon:full-check` |
 | A new project | `/dragon:new-project` |
@@ -117,7 +120,7 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | --- | --- |
 | [`RUN.md`](RUN.md) | The single file an agent follows end to end |
 | [`skills/`](skills) | 14 skills: `intent-to-acceptance` (ticket, signed intent, acceptance tests by an isolated agent before code, independent verification), `dragon-start`, `project-lifecycle`, `production-ready`, `scenario-testing`, `qa`, `inputs-messages`, `ai-mcp-security`, `clean-code-standards`, `arabic-rtl-ui`, `design-identity`, `project-memory`, `monthly-maintenance`, `client-handover` |
-| [`commands/`](commands) | 32 plugin commands: `/dragon:start`, `check`, `inputs`, `screenshots`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
+| [`commands/`](commands) | 34 plugin commands: `/dragon:start`, `check`, `fix-plan`, `white-label`, `inputs`, `screenshots`, `new-project`, `full-check`, `review`, `qa`, `release`, `smoke`, `incident`, `upgrade`, `portfolio`, `lesson`, `ci`, `schedules`, `retest`, `dev-handover`, `threats`, `ai-check`, `gemini-check`, `fix-red`, `feature`, `bug`, `design`, `arabic-review`, `maintenance`, `handover`, `memory`, `claude-md`, `enable-tests`, `intel-refresh` |
 | [`new-project/`](new-project) | Lifecycle stages, templates (brief, spec, CLAUDE.md, definition of done, ADR, findings log) and language/database selection |
 | [`security-intel/`](security-intel) | Database safety with AI agents (5 layers, real incidents, test guards for Laravel/Django/Node), 2026 threat landscape, checks per language (Laravel, Next.js, Python, Flutter, .NET, Go…), and an update agent that keeps it current |
 | [`ai-kits/mcp-and-agent/`](ai-kits/mcp-and-agent) | MCP server and in-app AI agent security: threat model, 56 requirements, 44 attack tests, evals, gateways and firewalls |
@@ -126,7 +129,8 @@ AI agents have wiped real databases, including at well-known companies, and we h
 | [`kits/arabic-ux/`](kits/arabic-ux) | Ready Arabic UX kit: message catalog (AR/EN), plain-Arabic `lang/ar/validation.php`, Palestinian phone and Arabic search/amount helpers (PHP + JS), 51 tests, scenario test templates |
 | [`tools/test-db.sh`](tools/test-db.sh) | One command for an isolated test database (Docker, 127.0.0.1, separate port, in-memory data, no root) with a preflight check |
 | [`hooks/`](hooks) | Safety guard (destructive commands, secret reads, risky database access, protected folders), automatic memory (loads memory at session start, archives every chat with secrets removed, blocks finishing without updating memory) and a tests guard |
-| [`prompts/`](prompts) | Copy-paste prompts 00–24 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
+| [`checklists/domains/`](checklists/domains) | Domain packs picked from the project: dispatch and delivery (taxi, couriers: nearest provider by route, fares), e-commerce, multi-vendor marketplaces, POS and accounting, bookings, wallets and payments, and a generic pack. Each adds required items, live experiments, report files and a values table |
+| [`prompts/`](prompts) | Copy-paste prompts 00–29 for every step, from the first idea to release, after-deploy checks, incidents, upgrades, lessons, CI and schedules, if you don't use the plugin |
 
 ## Quick start
 
@@ -301,6 +305,9 @@ Clone https://github.com/baitpait/dragon-ai-kit to ~/dragon-ai-kit and follow ~/
 | صور حقيقية للشاشات كدليل | `/dragon:screenshots` |
 | تجربة Dragon على مشروع حقيقي | [`prompts/25-real-project-trial.md`](prompts/25-real-project-trial.md) |
 | تأكد إنه التقرير واضح لدرجة إنه ما بدّه فحص ثاني | `python3 tools/check-findings.py ~/dragon-reports/<المشروع>`، وكمّله بـ [`prompts/26-complete-report.md`](prompts/26-complete-report.md) |
+| فحص جزء من مشروع كبير بكل أسطحه (السيرفر، واللوحات، والموقع، وكل تطبيق)، مع حزمة مجال بيختارها حسب المشروع | `/dragon:check <الجزء>` و [`prompts/27-part-check.md`](prompts/27-part-check.md) و [`checklists/domains/`](checklists/domains) |
+| خطة علاج بعد الفحص (Git أول، وإجراءات فورية إذا شغّال، وسكربت مشترى ولا لأ، والجذور، والمراحل بالساعات) | `/dragon:fix-plan` و [`prompts/28-fix-plan.md`](prompts/28-fix-plan.md) |
+| تغيير الهوية (White Label) بدون لمس الكود الداخلي أو الترخيص أو معرّف التطبيق | `/dragon:white-label` و [`prompts/29-white-label.md`](prompts/29-white-label.md) |
 | فحص الواجهة أو إعادة تصميمها | `/dragon-ux:audit` و `/dragon-ux:flow-audit` و `/dragon-ux:redesign` |
 | قبل الإطلاق، أو مرة بالشهر | `/dragon:full-check` (17 مجال) |
 | مشروع جديد | `/dragon:new-project` |

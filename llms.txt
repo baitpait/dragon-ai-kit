@@ -15,6 +15,8 @@
 - [Production readiness skill](https://github.com/baitpait/dragon-ai-kit/blob/main/skills/production-ready/SKILL.md)
 - [Scenario testing skill](https://github.com/baitpait/dragon-ai-kit/blob/main/skills/scenario-testing/SKILL.md)
 - [Threats by language](https://github.com/baitpait/dragon-ai-kit/blob/main/security-intel/languages.md)
+- [Domain packs](https://github.com/baitpait/dragon-ai-kit/tree/main/checklists/domains): checks picked by project type: dispatch and delivery (taxi, couriers), e-commerce, marketplaces, POS and accounting, bookings, wallets and payments
+- [Check one part on every surface](https://github.com/baitpait/dragon-ai-kit/blob/main/prompts/27-part-check.md), [remediation plan](https://github.com/baitpait/dragon-ai-kit/blob/main/prompts/28-fix-plan.md), [white label](https://github.com/baitpait/dragon-ai-kit/blob/main/prompts/29-white-label.md)
 
 ## Inputs, messages and UI/UX
 - [Inputs and messages skill](https://github.com/baitpait/dragon-ai-kit/blob/main/skills/inputs-messages/SKILL.md): area 17 of Dragon checks; input map with scenarios (Palestinian phone numbers, Arabic-Indic digits, Arabic search normalization, double submit, uploads, IDs in URLs) and a messages map (loading, success, failure, unknown outcome, empty states, confirmation)
