@@ -8,6 +8,7 @@
 #
 # الأوامر (من مجلد المشروع):
 #   tools/test-db.sh up [mysql|postgres]   شغّل السيرفر المعزول (الافتراضي mysql)
+#   نفس إصدار الإنتاج: DRAGON_PG_IMAGE=postgres:16 أو DRAGON_MYSQL_IMAGE=mysql:8.0 قبل الأمر
 #   tools/test-db.sh check                 تأكد إنك على السيرفر المعزول، واعرض القواعد اللي فيه
 #   tools/test-db.sh env [ملف]             اكتب إعدادات الاتصال لملف (الافتراضي .env.testing) بدون ما تطبع كلمة السر
 #   tools/test-db.sh status                شو شغّال من سيرفرات Dragon
@@ -64,12 +65,12 @@ up)
     docker run -d --name "$name" --label dragon.testdb=1 --label dragon.project="$project" \
       -p "127.0.0.1:$port:3306" --tmpfs /var/lib/mysql:rw \
       -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_DATABASE="$db" -e MYSQL_USER="$user" -e MYSQL_PASSWORD="$pass" \
-      mysql:8.4 >/dev/null || die "ما زبط تشغيل السيرفر"
+      "${DRAGON_MYSQL_IMAGE:-mysql:8.4}" >/dev/null || die "ما زبط تشغيل السيرفر"
   else
     docker run -d --name "$name" --label dragon.testdb=1 --label dragon.project="$project" \
-      -p "127.0.0.1:$port:5432" --tmpfs /var/lib/postgresql/data:rw \
+      -p "127.0.0.1:$port:5432" --tmpfs /var/lib/postgresql:rw \
       -e POSTGRES_DB="$db" -e POSTGRES_USER="$user" -e POSTGRES_PASSWORD="$pass" \
-      postgres:18 >/dev/null || die "ما زبط تشغيل السيرفر"
+      "${DRAGON_PG_IMAGE:-postgres:18}" >/dev/null || die "ما زبط تشغيل السيرفر"
   fi
   umask 077
   printf 'ENGINE=%s\nNAME=%s\nPORT=%s\nDB=%s\nDBUSER=%s\nPASS=%s\n' "$engine" "$name" "$port" "$db" "$user" "$pass" > "$state"
